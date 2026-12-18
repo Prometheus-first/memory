@@ -17,16 +17,17 @@
   <nav>
     <button data-view="chat" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"/></svg>对话</button>
     <button data-view="events"><i data-icon="stack"></i>动态层<b id="eventsCount"></b></button>
+    <button data-view="drafts"><i data-icon="review"></i>待确认<b id="draftsCount"></b></button>
     <button data-view="permanent"><i data-icon="lock"></i>永固层<b id="permanentCount"></b></button>
     <button data-view="raw"><i data-icon="doc"></i>原始记录<b id="rawCount"></b></button>
     <button data-view="search"><i data-icon="search"></i>记忆唤醒</button>
   </nav>
-  <div class="bottom"><div id="mode">正在连接本地存储</div><small id="schedule"></small></div>
+  <div class="bottom"><div id="mode">正在连接本地存储</div><button class="jump" id="schedule" title="设置每日整理时间"></button></div>
 </aside>
 <main>
   <header>
     <div><h1 id="title">动态层</h1><div id="meta"></div></div>
-    <div class="actions"><button id="review"><i data-icon="refresh"></i>立即整理</button><button id="add" class="primary">＋ 录入记录</button></div>
+    <div class="actions"><button id="reorganize" hidden>整理旧记忆</button><button id="review"><i data-icon="refresh"></i>立即整理</button><button id="add" class="primary">＋ 录入记录</button></div>
   </header>
   <div id="note" hidden></div>
   <div id="content"></div>

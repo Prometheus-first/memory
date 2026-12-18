@@ -1,165 +1,177 @@
-"""只读候选检索、有限关联扩展及交回主 Agent 的证据包。"""
-import math
-import re
+"""临时目录检索。所有已打开的路径和正文均局限在一次调用内。"""
 from datetime import datetime
 
-from .storage import by_ids, encode, normalized, rules, tokens
+from .models import ask, FOLDERS, TITLES, SEARCH
+from .storage import by_ids, encode, rule_index, rules
 
-MAX_PACKET = 1500
-MAX_CANDIDATES = 18
-SYNONYMS = [
-    ("吵架","争吵","争执","吵起来","矛盾","闹别扭","拌嘴","冲突","和好","劝和","和解"),
-    ("女朋友","女友","对象","恋人"), ("辞职","离职","辞了职","裸辞"),
-    ("工作","公司","上班","同事"), ("吃饭","午饭","晚饭","饮食","午餐","早餐"),
-    ("计划","打算","准备"), ("喜欢","偏好","爱好"), ("约定","承诺","答应"),
-]
-HISTORY = re.compile(r"之前|以前|过去|当时|那时候|去年|上个月|变化|曾经|原来|上次")
-STOP = set("的了在我你和她他与有啊吗呢是又也把就都这一下很还不呀现在什么怎么记得谁为什么会")
+# 模型窗口保护按字数分页。目录和标题逐页读完，不按关键词截取。
+PAGE = 24000
+MAX_PACKET = 12000
 
 
 def display_time(ts):
     return datetime.fromtimestamp(ts).astimezone().isoformat(timespec="minutes")
 
 
-def terms(query):
-    q = normalized(query)
-    t = [a for a in tokens(q) if not (len(a) == 1 and a in STOP)]
-    expanded = [s for group in SYNONYMS if any(s in q for s in group) for s in group]
-    base = [a for a in t if len(a) > 1 and not all(x in STOP for x in a)]
-    combined = base[:28] + [a for a in tokens(" ".join(expanded)) if len(a)>1]
-    # 有完整检索词时，不让“第”“集”等单字淹没专名和编号。
-    if not combined:
-        combined += [a for a in t if len(a)==1][:8]
-    else:
-        combined += [a for a in t if a in {"猫", "狗", "琴", "钱", "茶", "车"}]
-    return list(dict.fromkeys(combined))[:48], set(base)
+def pages(items):
+    page, size = [], 0
+    for item in items:
+        length = len(encode(item))+1
+        if page and size+length>PAGE:
+            yield page
+            page, size = [], 0
+        page.append(item)
+        size+=length
+    if page:
+        yield page
 
 
-def candidates(db, space, query, now, *, history=False, for_review=False):
-    """先在带范围条件的 FTS 索引命中，再按树和显式关系扩一跳。"""
-    search, exact = terms(query)
-    active = rules(db,space)
-    history = history or bool(HISTORY.search(query))
-    ids = []
-    if search:
-        expression = "space:" + space + " AND words:(" + " OR ".join(
-            '"'+t+'"' for t in search) + ")"
-        ids = [r[0] for r in db.execute("""SELECT rowid FROM lookup
-            WHERE lookup MATCH ? ORDER BY rank LIMIT 72""", (expression,))]
-    recent = [r[0] for r in db.execute(
-        "SELECT id FROM events WHERE space=? ORDER BY id DESC LIMIT 10", (space,))]
-    pool = by_ids(db,space,list(dict.fromkeys(ids + recent)))
-    def visible(e):
-        return for_review or ((history or not e["superseded"]) and
-                (not e["fact_key"] or e["fact_key"] not in active))
-    def score(e, linked=False):
-        values = [v for entries in e["labels"].values() for v in entries]
-        text = " ".join([e["summary"], e["quote"],e["tree"], e["major"],
-                          e["minor"], e["fact_key"], e["fact_value"],*values])
-        present = set(tokens(text))
-        hits = present.intersection(search)
-        matches = len(exact.intersection(present))
-        semantic = min(1, (matches + .36 * len(hits - exact))/max(1,min(4,len(exact))))
-        entity = float(any(normalized(v) in normalized(query) for v in values if v))
-        days = max(0,(now-e["ts"])/86400)
-        long_term = (.35*e["importance"] + .20*e["emotion"] + .25*e["impact"]
-                     + .1*min(e["repetitions"]/5,1) + .1*min(e["mentions"]/5,1))
-        long_term *= .5 + .5*math.exp(-days/(20+180*long_term))
-        time_match = math.exp(-days/30)
-        for word, offset in (("今天",0),("昨天",1),("前天",2)):
-            if word in query:
-                delta = datetime.fromtimestamp(now).date()-datetime.fromtimestamp(e["ts"]).date()
-                time_match = float(delta.days==offset)
-                break
-        value = .40*semantic + .25*linked + .15*entity + .10*long_term + .10*time_match
-        return dict(e, score=round(value,4), matched=sorted(hits)[:8], linked=bool(linked))
-    ranked = sorted((score(e) for e in pool.values() if visible(e)),
-                    key=lambda e:(e["score"],e["id"]),reverse=True)
-    roots = [r for r in ranked if r["matched"]][:4]
-    related = set()
-    for root in roots:
-        eid = root["id"]
-        if root["parent"]:
-            related.add(root["parent"])
-        related.update(r[0] for r in db.execute(
-            "SELECT event_id FROM catalog WHERE space=? AND tree_id=? ORDER BY event_id DESC LIMIT 4",
-            (space,root["tree_id"])))
-        related.update(r[0] for r in db.execute("""SELECT CASE WHEN source=? THEN target ELSE source END
-            FROM links WHERE space=? AND (source=? OR target=?) LIMIT 5""", (eid,space,eid,eid)))
-    extra = by_ids(db,space,list(related - pool.keys()))
-    pool.update(extra)
-    root_ids = {r["id"] for r in roots}
-    final = [score(r, r["id"] in related and r["id"] not in root_ids)
-             for r in pool.values() if visible(r)]
-    final.sort(key=lambda e:(e["id"] in root_ids,e["score"],e["id"]),reverse=True)
-    return final[:MAX_CANDIDATES]
+def checked(answer, allowed, key="ids"):
+    values = answer.get(key, [] if key!="ids" else None)
+    if not isinstance(values,list) or any(type(v) is not int or v not in allowed for v in values):
+        raise ValueError("检索返回了范围外的目录或事件编号")
+    return list(dict.fromkeys(values))
 
 
-def brief(event):
-    return dict(id=event["id"], role=event["role"], time=display_time(event["ts"]), kind=event["kind"],
-                summary=event["summary"], confidence=event["confidence"],
-                tree=event["tree"], path=[event["major"],event["minor"]],
-                parent=event["parent"], historical=bool(event["superseded"]),
-                labels=event["labels"], match=event["matched"])
+def folders(db, space):
+    paths = [("动态层",r[0],r[1]) for r in db.execute(
+        "SELECT DISTINCT major,minor FROM catalog WHERE space=? ORDER BY major,minor",(space,))]
+    fixed = {-r["id"]:r for r in rule_index(db,space)}
+    paths.extend(sorted({("永固层",r["major"],r["minor"]) for r in fixed.values()}))
+    return {i:dict(id=i,layer=a,major=b,minor=c) for i,(a,b,c) in enumerate(paths,1)}, fixed
 
 
-def packet(selected, uncertain):
-    """交给主模型的是可追溯摘录，禁止子模型编写不受约束的自由文本。"""
-    data = {"uncertain":bool(uncertain) or not selected, "evidence":[]}
-    for e in selected[:5]:
-        row = {"id":e["id"], "role":e["role"], "time":display_time(e["ts"]), "kind":e["kind"],
-               "quote":e["quote"][:220], "confidence":e["confidence"],
-               "historical":bool(e["superseded"])}
-        if e["kind"] in ("推断","经验"):
-            row["interpretation"] = e["summary"][:100]
-        data["evidence"].append(row)
-        if len(encode(data)) > MAX_PACKET:
-            data["evidence"].pop()
-    if not data["evidence"]:
-        data["uncertain"] = True
-    return data
+def titles(db,space,paths,fixed,history):
+    for path in paths:
+        major,minor=path["major"],path["minor"]
+        if path["layer"]=="永固层":
+            for i,r in fixed.items():
+                if (r["major"],r["minor"])==(major,minor):
+                    yield dict(id=i,title=r["name"],folder=path["id"])
+            continue
+        for r in db.execute("""SELECT e.id,e.summary,e.ts,c.superseded FROM catalog c
+            JOIN events e ON e.id=c.event_id AND e.space=c.space
+            WHERE c.space=? AND c.major=? AND c.minor=? AND (? OR c.superseded IS NULL)
+            ORDER BY e.id DESC""",(space,major,minor,history)):
+            yield dict(id=r["id"],title=r["summary"],folder=path["id"],time=display_time(r["ts"]),
+                       historical=bool(r["superseded"]))
+
+
+def visible(e,active,history):
+    return e["fact_key"] not in active and (history or not e["superseded"])
+
+
+def related_titles(db,space,events,seen,history):
+    rows=[]
+    for tree_id in {e["tree_id"] for e in events}:
+        rows.extend(db.execute("SELECT event_id FROM catalog WHERE space=? AND tree_id=?",
+                               (space,tree_id)))
+    for e in events:
+        rows.extend(db.execute("""SELECT CASE WHEN source=? THEN target ELSE source END
+             FROM links WHERE space=? AND (source=? OR target=?)""",(e["id"],space,e["id"],e["id"])))
+    remaining=list(dict.fromkeys(r[0] for r in rows if r[0] not in seen))
+    for i in range(0,len(remaining),400):
+        ids=remaining[i:i+400]
+        marks=",".join("?"*len(ids))
+        for r in db.execute(f"""SELECT e.id,e.summary,t.title FROM events e JOIN catalog c
+            ON c.event_id=e.id JOIN trees t ON t.id=c.tree_id
+            WHERE e.space=? AND (? OR c.superseded IS NULL) AND e.id IN ({marks})""",
+            (space,history,*ids)):
+            yield dict(id=r[0],title=r[1],tree=r[2])
+
+
+def detail_rows(db,space,ids,fixed,history):
+    active=rules(db,space)
+    for i in range(0,len(ids),400):
+        block=ids[i:i+400]
+        found=by_ids(db,space,[x for x in block if x>0])
+        for eid in block:
+            if eid<0:
+                r=fixed[eid]
+                if active.get(r["name"])==r["value"]:
+                    yield dict(id=eid,kind="永固",title=r["name"],quote=r["value"])
+            elif eid in found and visible(found[eid],active,history):
+                e=found[eid]
+                yield dict(id=eid,role=e["role"],time=display_time(e["ts"]),kind=e["kind"],
+                           title=e["summary"],quote=e["quote"],confidence=e["confidence"],
+                           historical=bool(e["superseded"]),tree=e["tree"],parent=e["parent"],
+                           key=e["fact_key"],value=e["fact_value"])
 
 
 class SearchAgent:
-    def __init__(self, store, client=None):
-        self.store, self.client = store, client
+    def __init__(self,store,client=None):
+        self.store,self.client=store,client
 
-    def search(self, scope, query, question=None):
-        from .models import ask, SEARCH
-        query = query[:400]
-        question = (question or query)[:600]
-        history = bool(HISTORY.search(question))
-        pool = {}
-        trace = []
-        selected, uncertain = [], True
-        for turn in range(2):
-            with self.store.connection() as db:
-                found = candidates(db,scope.key,query,self.store.clock(),history=history)
-            pool.update({e["id"]:e for e in found})
-            trace.append({"query":query,"candidates":len(found)})
-            if not pool:
-                break
-            if self.client is None:
-                selected = [e for e in found if e["matched"] or e["linked"]][:4]
-                uncertain = True
-                break
-            response = ask(self.client, SEARCH,
-                {"question":question,"query":query,"can_follow_up":turn==0,
-                 "candidates":[dict(brief(e),quote=e["quote"][:220]) for e in pool.values()]})
-            ids = response.get("ids")
-            if not isinstance(ids,list) or any(type(i) is not int or i not in pool for i in ids):
-                raise ValueError("子 Agent 返回了候选范围外的编号")
-            selected = [pool[i] for i in dict.fromkeys(ids)][:5]
-            uncertain = response.get("uncertain") is not False
-            more = response.get("follow_up")
-            if turn or not isinstance(more,str) or not more.strip() or more.strip()==query:
-                break
-            query = more.strip()[:400]
-        # 模型调用期间管理者可能刚刚修改了永固规则，交回前重新检查。
+    def search(self,scope,query,question=None):
+        if self.client is None:
+            # 无模型时只能演示本地查询，线上聊天绝不自动降级到该路径。
+            from .offline import lookup
+            return lookup(self.store,scope,query,question)
+        space=scope.key
+        task={"question":question or query,"goal":query}
         with self.store.connection() as db:
-            active = rules(db,scope.key)
-            latest = by_ids(db,scope.key,[e["id"] for e in selected])
-            selected = [latest[e["id"]] for e in selected if e["id"] in latest]
-            selected = [e for e in selected if e["fact_key"] not in active
-                        and (history or not e["superseded"])]
-        return {"packet":packet(selected,uncertain), "rounds":trace}
+            index,fixed=folders(db,space)
+        pending,visited,seen,selected = set(),set(),set(),[]
+        trace,notes=[],[]
+        history,uncertain=False,False
+        for page in pages(index.values()):
+            result=ask(self.client,FOLDERS,dict(task,folders=page))
+            pending.update(checked(result,{d["id"] for d in page}))
+            history |= result.get("history") is True
+        trace.append(dict(step="查看目录",candidates=len(index),chosen=sorted(pending)))
+        opening=set()
+        # 只打开模型主动选择的目录、事件和关联项。历史正文不发回主对话。
+        for _ in range(6):
+            if not pending and not opening:
+                break
+            visited.update(pending)
+            paths=[index[i] for i in sorted(pending)]
+            pending.clear()
+            with self.store.connection() as db:
+                names=list(titles(db,space,paths,fixed,history))
+            for page in pages(names):
+                result=ask(self.client,TITLES,dict(task,titles=page,clues=notes[-3:]))
+                opening.update(checked(result,{r["id"] for r in page}))
+            if paths:
+                trace.append(dict(step="查看事件名",candidates=len(names),paths=paths))
+            opening-=seen
+            seen.update(opening)
+            remaining=[r for i,r in index.items() if i not in visited]
+            with self.store.connection() as db:
+                details=list(detail_rows(db,space,sorted(opening),fixed,history))
+            opening.clear()
+            for page in pages(details):
+                with self.store.connection() as db:
+                    events=by_ids(db,space,[e["id"] for e in page if e["id"]>0])
+                    related=list(related_titles(db,space,events.values(),seen,history))
+                for extra in pages(related) if related else [[]]:
+                    available=remaining if len(encode(remaining))<=PAGE else []
+                    result=ask(self.client,SEARCH,dict(task,details=page,related=extra,
+                               folders=available,clues=notes[-3:]))
+                    chosen=checked(result,{e["id"] for e in page})
+                    selected.extend(chosen)
+                    opening.update(checked(result,{e["id"] for e in extra},"open"))
+                    pending.update(checked(result,{p["id"] for p in available},"more"))
+                    if chosen:
+                        uncertain |= result.get("uncertain") is not False
+                        if isinstance(result.get("note"),str) and result["note"].strip():
+                            notes.append(result["note"][:500])
+            trace.append(dict(step="核对正文",candidates=len(details)))
+        # 接收前用数据库重新校验，防止检索期间规则变更或动态事实被替代。
+        selected=list(dict.fromkeys(selected))
+        with self.store.connection() as db:
+            rows=list(detail_rows(db,space,selected,fixed,history))
+            unchanged=rules(db,space)=={r["name"]:r["value"] for r in fixed.values()}
+        evidence=[]
+        packet=dict(uncertain=uncertain or not rows or bool(pending or opening),evidence=evidence)
+        if len(rows)==len(selected) and unchanged and notes:
+            packet["note"]="\n".join(notes)[:1500]
+        for row in rows:
+            if row["id"]<0:
+                continue  # 永固规则已经完整传给主 Agent
+            evidence.append(row)
+            if len(encode(packet))>MAX_PACKET:
+                evidence.pop()
+                packet["uncertain"]=True
+                break
+        return {"packet":packet,"rounds":trace}

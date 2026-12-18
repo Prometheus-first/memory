@@ -53,7 +53,8 @@ class ChatTests(unittest.TestCase):
     def test_reference(self):
         self.mem.record(self.sc,"user","我喜欢钓鱼")
         self.mem.record(self.sc,"user","我家在杭州")
-        Reviewer(self.mem).run(self.sc.key)
+        staged=Reviewer(self.mem).run(self.sc.key)
+        self.mem.decide(self.sc,staged["draft_ids"],accept=True)
         self.client.streams=[["@RE","CALL ","钓鱼"],["你喜欢钓鱼。"]]
         turn=self.app.execute(dict(self.msg,text="我喜欢什么？"),self.emit)
         self.assertEqual(turn["refs"],[1])

@@ -4,6 +4,7 @@ __pycache__/
 
 # 本地记忆、聊天记录和数据库副本
 data/
+archives/
 *.sqlite*
 *.db
 *.db-*

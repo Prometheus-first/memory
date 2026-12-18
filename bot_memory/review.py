@@ -1,13 +1,18 @@
 """增量整理。模型只输出建议，权限、可见 id、来源和事务边界由程序约束。"""
 from __future__ import annotations
 
+import json
+import threading
 import math
 import re
 from datetime import datetime
 
-from .models import REVIEW, ask
-from .retrieval import brief, candidates, display_time
-from .storage import append_event, clean, move, normalized
+from .models import REVIEW, REORGANIZE, ask
+from .lifecycle import archive, archived_rows
+from .retrieval import PAGE, checked, display_time
+from .storage import EVENT_SQL, append_event, clean, normalized, rule_index, event_dict, encode
+from .review_index import context as review_context, history_index, details
+from .structure import apply_change, stage_changes, verify
 
 KINDS = {"陈述","事件","计划","情绪","假设","推断","反馈","承诺","经验"}
 STATES = {"进行中","等待","休眠","结束","待确认"}
@@ -45,6 +50,8 @@ def validate(raw, event, allowed):
         data[name] = score
     if kind in ("假设","推断","经验"):
         data["confidence"] = min(.55, data["confidence"])
+    if not isinstance(event.get("labels") or {},dict):
+        raise ValueError("索引标签必须是对象")
     for name,values in (event.get("labels") or {}).items():
         if not isinstance(values,list):
             raise ValueError("索引标签必须为数组")
@@ -101,7 +108,7 @@ def local_review(rows, existing):
                 elif earlier and not any(e["state"]=="结束" and e["id"]>earlier["id"] for e in batch):
                     event["parent_raw"] = earlier["id"]
                 elif len({e["tree_id"] for e in possible})==1:
-                    event["parent"] = max(e["id"] for e in possible)
+                    event["parent"] = max(possible,key=lambda e:e["raw_id"])["id"]
                 else:
                     event["state"] = "待确认"
         elif found := re.search(r"我(?:现在|最近|已经|以前)?(不再喜欢|不喜欢|最喜欢|喜欢|讨厌)([^，。！？!?\n]{1,24})",text):
@@ -123,36 +130,146 @@ def local_review(rows, existing):
     return {"messages":result, "moves":[]}
 
 
+RULE_PATHS = """你只整理永固层的两级目录。根据每条现行规则的含义归类，允许复用、新建或调整路径。
+不修改、增删或总结任何规则。返回 {"paths":[{"id":1,"major":"行为规范","minor":"隐私"}]}。
+每个输入 id 必须出现一次，目录名称分别限32字。"""
+
+
+def set_time(store, space, at):
+    if not isinstance(at,str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",at):
+        raise ValueError("请输入 00:00 到 23:59 的时间")
+    with store.connection(True) as db:
+        db.execute("""INSERT INTO schedule(space,at) VALUES(?,?)
+            ON CONFLICT(space) DO UPDATE SET at=excluded.at,failure=NULL,retry_after=NULL""",(space,at))
+
+
+def draft_list(db,space,offset=0,limit=30):
+    rows=db.execute("""SELECT d.*,r.role,r.ts FROM drafts d JOIN raw r ON r.id=d.raw_id
+        WHERE d.space=? AND d.status='待确认' ORDER BY d.id LIMIT ? OFFSET ?""",(space,limit,offset))
+    return [dict(dict(r),spec=json.loads(r["spec"])) for r in rows]
+
+
+def decide(store, space, ids, accept):
+    """调用方只能提交看过的候选编号，不能替换候选内容。批准及其旧值变更在同一事务提交。"""
+    if (type(accept) is not bool or not isinstance(ids,list) or not ids
+        or any(type(i) is not int or i<=0 for i in ids) or len(set(ids))!=len(ids)):
+        raise ValueError("请明确选择待确认的记忆和操作")
+    now = store.clock()
+    added,adjusted = [],[]
+    with store.connection(True) as db:
+        def resolve(ref):
+            if not ref or ref>0:
+                return ref
+            row = db.execute("SELECT status,event_id FROM drafts WHERE space=? AND id=?",
+                             (space,-ref)).fetchone()
+            if not row or row["status"]=="待确认":
+                raise ValueError(f"请先处理关联的候选 #{-ref}，也可以一起确认")
+            # 被拒的父节点不入库，子事件独立建树。
+            return row["event_id"]
+        # 整批核对用户看到的原结构，再执行调整。先调整历史分支，再接入新事件。
+        selected=[]
+        for did in sorted(ids):
+            row = db.execute("""SELECT r.*,d.spec FROM drafts d JOIN raw r ON r.id=d.raw_id
+                AND r.space=d.space WHERE d.space=? AND d.id=? AND d.status='待确认'""",(space,did)).fetchone()
+            if not row:
+                raise ValueError("候选已处理或不存在，请刷新后重试")
+            spec=json.loads(row["spec"])
+            if accept and "adjust" in spec:
+                verify(db,space,spec["adjust"])
+            selected.append((did,row,spec))
+        for did,row,spec in sorted(selected,key=lambda entry:"adjust" not in entry[2]):
+            eid = None
+            if accept and "adjust" in spec:
+                apply_change(db,space,spec["adjust"],now)
+                adjusted.append(spec["adjust"]["id"])
+            elif accept:
+                if spec["key"] and db.execute("""SELECT 1 FROM drafts WHERE space=? AND status='待确认'
+                        AND id<? AND json_extract(spec,'$.key')=? LIMIT 1""",(space,did,spec["key"])).fetchone():
+                    raise ValueError("请先处理同一事项更早的候选，也可以一起确认")
+                spec["parent"]=resolve(spec["parent"])
+                spec["related"]=[link for ref in spec["related"] if (link:=resolve(ref))]
+                eid=append_event(db,space,row,spec,now)
+                added.append(eid)
+            db.execute("UPDATE drafts SET status=?,event_id=?,decided=? WHERE id=?",
+                       ("已确认" if accept else "已拒绝",eid,now,did))
+    return {"processed":len(ids),"created":len(added),"ids":added,"adjusted":len(adjusted)}
+
+
+def local_history(db,space):
+    """离线演示只用争执类事件判断后续。按类别查询全部历史，不按时间截断。"""
+    events = [event_dict(r) for r in db.execute(EVENT_SQL+
+              "WHERE e.space=? AND c.minor='争执与和解'",(space,))]
+    pending = [dict(dict(r),spec=json.loads(r["spec"])) for r in db.execute(
+        """SELECT id,spec,raw_id FROM drafts WHERE space=? AND status='待确认'
+        AND json_extract(spec,'$.minor')='争执与和解' AND json_type(spec,'$.adjust') IS NULL ORDER BY id""",
+        (space,))]
+    roots={e["id"]:e["tree_id"] for e in events}
+    for d in pending:
+        e=d["spec"]
+        roots[-d["id"]]=roots.get(e["parent"],e["parent"] or -d["id"])
+        events.append(dict(e,id=-d["id"],raw_id=d["raw_id"],tree_id=roots[-d["id"]],
+                           tree_state=e["state"],fact_key=e["key"],fact_value=e["value"]))
+    return sorted(events,key=lambda e:e["raw_id"],reverse=True)
+
+
 class Reviewer:
     def __init__(self, store, client=None):
         self.store,self.client = store,client
+        self._guard = threading.Lock()
+        self._busy = set()
+        self._progress = {}
 
-    def plan(self, space, end):
+    def busy(self,space):
+        with self._guard:
+            return space in self._busy
+
+    def progress(self,space):
+        with self._guard:
+            return self._progress.get(space)
+
+    def organize_rules(self,space):
+        with self.store.connection() as db:
+            rows=rule_index(db,space)
+        if not rows or not self.client:
+            return
+        answer=ask(self.client,RULE_PATHS,{"rules":rows}).get("paths")
+        allowed={r["id"] for r in rows}
+        if not isinstance(answer,list) or len(answer)!=len(rows):
+            raise ValueError("永固层目录缺少规则编号")
+        with self.store.connection(True) as db:
+            for path in answer:
+                if (not isinstance(path,dict) or type(path.get("id")) is not int
+                        or path["id"] not in allowed or set(path)!={"id","major","minor"}):
+                    raise ValueError("永固层只允许调整已有规则的目录")
+                allowed.remove(path["id"])
+                db.execute("INSERT OR REPLACE INTO permanent_paths VALUES(?,?,?)",
+                           (path["id"],clean(path["major"],32),clean(path["minor"],32)))
+
+    def plan(self, space, end, correction=""):
         with self.store.connection() as db:
             rows = [dict(r) for r in db.execute("""SELECT r.id,r.content,r.ts,r.role
                 FROM pending p JOIN raw r ON p.raw_id=r.id WHERE p.space=? AND p.raw_id<=?
                 ORDER BY p.raw_id LIMIT ?""", (space,end,BATCH))]
             if not rows:
                 return
-            # 长消息单独处理，防止同一批累积过大。
             while len(rows)>1 and sum(len(r["content"]) for r in rows)>6000:
                 rows.pop()
+            archived_rows(self.store,db,space,rows)
             context = [dict(r) for r in db.execute("""SELECT role,substr(content,1,400) AS text
                 FROM raw WHERE space=? AND id<? ORDER BY id DESC LIMIT 4""",(space,rows[0]["id"]))][::-1]
-            query = " ".join(r["content"][:90] for r in rows)
-            previous = candidates(db,space,query,self.store.clock(),for_review=True)
-            paths = [list(r) for r in db.execute("""SELECT DISTINCT major,minor FROM catalog
-                WHERE space=? ORDER BY major,minor LIMIT 60""",(space,))]
+            if self.client is None:
+                previous=local_history(db,space) if any(CONFLICT.search(r["content"]) for r in rows) else []
+            else:
+                index=history_index(db,space)
         if self.client is None:
             answer = local_review(rows,previous)
         else:
-            answer = ask(self.client,REVIEW,{
-                "recent":context,"paths":paths,"existing":[dict(brief(e),key=e["fact_key"],
-                 value=e["fact_value"],state=e["tree_state"]) for e in previous],
-                "new":[dict(r,ts=display_time(r["ts"])) for r in rows]})
+            task=dict(recent=context,new=[dict(r,ts=display_time(r["ts"])) for r in rows])
+            paths,previous=review_context(self.store,self.client,space,task,index)
+            answer=ask(self.client,REVIEW,dict(task,paths=paths,existing=previous,correction=correction))
         return rows, answer, {e["id"] for e in previous}
 
-    def commit(self, space, rows, result, allowed):
+    def stage(self, space, rows, result, allowed):
         messages, moves = result.get("messages"), result.get("moves",[])
         if not isinstance(messages,list) or not isinstance(moves,list):
             raise ValueError("模型整理格式有误")
@@ -163,11 +280,11 @@ class Reviewer:
         groups = {m["raw_id"]:m.get("events") for m in messages}
         now, added, current = self.store.clock(), [], {}
         with self.store.connection(True) as db:
-            # 锁只覆盖写入，不覆盖模型耗时。并发整理时另一个进程可能已经处理了本批。
             pending = db.execute("SELECT raw_id FROM pending WHERE space=? ORDER BY raw_id LIMIT 1",
                                  (space,)).fetchone()
             if not pending or pending[0]!=rows[0]["id"]:
                 return None
+            added.extend(stage_changes(db,space,moves,allowed,allowed,now))
             for row in rows:
                 items = groups[row["id"]]
                 if not isinstance(items,list) or len(items)>3:
@@ -179,46 +296,134 @@ class Reviewer:
                         if type(ref) is not int or ref not in current or ref>=row["id"] or data["parent"]:
                             raise ValueError("批内父节点无效")
                         data["parent"] = current[ref]
-                    eid = append_event(db,space,row,data,now)
-                    current[row["id"]] = eid
-                    added.append(eid)
+                    did=db.execute("INSERT INTO drafts(space,raw_id,spec,created) VALUES(?,?,?,?)",
+                                   (space,row["id"],encode(data),now)).lastrowid
+                    current[row["id"]] = -did
+                    added.append(did)
                 db.execute("INSERT INTO reviewed VALUES(?,?,?)",
                            (row["id"],now,"模型" if self.client else "本地规则"))
-            for change in moves:
-                if type(change.get("id")) is not int or change["id"] not in allowed:
-                    raise ValueError("不允许调整候选范围外的分类")
-                move(db,space,change["id"],change.get("major"),change.get("minor"),now)
         return added
 
-    def run(self, space, batches=100):
+    def _reorganize(self,space):
+        """手动回顾全库。逐页检查已确认事件，不重复提取原话或修改永固层。"""
+        if not self.client:
+            raise ValueError("回顾旧记忆需要模型版工作台")
         with self.store.connection() as db:
-            end = db.execute("SELECT max(raw_id) FROM pending WHERE space=?",(space,)).fetchone()[0]
-        total,events = 0,[]
-        for _ in range(batches if end else 0):
-            plan = self.plan(space,end)
-            if plan is None:
-                break
-            result = self.commit(space,*plan)
-            if result is not None:
-                total += len(plan[0])
-                events.extend(result)
-        return {"processed":total,"created":len(events),"ids":events}
+            index=history_index(db,space,include_drafts=False)
+        ids=[e["id"] for group in index.values() for e in group]
+        paths=list(index)
+        large=len(ids)>PAGE//150 or len(encode(paths))>PAGE
+        if len(encode(paths))>PAGE:
+            paths=[]
+        proposed=[]
+        for start in range(0,len(ids),24):
+            with self._guard:
+                self._progress[space]={"done":start,"total":len(ids)}
+            batch=ids[start:start+24]
+            with self.store.connection() as db:
+                targets=details(db,space,batch)
+                parents={r["parent"] for r in targets if r["parent"]} - set(batch)
+                existing=details(db,space,sorted(parents))
+            task={"targets":targets}
+            # 大库先核对当前页与直接前序，按需跨页，避免每 24 条都重复通读整个分类。
+            if large:
+                payload=dict(task,paths=paths,existing=existing,can_lookup=True)
+            else:
+                selected,existing=review_context(self.store,self.client,space,task,index,batch)
+                payload=dict(task,paths=selected,existing=existing)
+            for attempt in range(2):
+                try:
+                    result=ask(self.client,REORGANIZE,payload)
+                    if payload.get("can_lookup") and result.get("lookup"):
+                        lookup=checked(result,set(batch),"lookup")
+                        needs={"targets":[r for r in targets if r["id"] in lookup]}
+                        selected,extra=review_context(self.store,self.client,space,needs,index,batch)
+                        existing=list({r["id"]:r for r in existing+extra}.values())
+                        payload=dict(task,paths=selected,existing=existing,checked_ids=lookup)
+                        result=ask(self.client,REORGANIZE,payload)
+                    allowed=set(batch).union(e["id"] for e in existing)
+                    with self.store.connection(True) as db:
+                        added=stage_changes(db,space,result.get("moves"),allowed,set(batch),self.store.clock())
+                    proposed.extend(added)
+                    break
+                except ValueError as exc:
+                    if attempt:
+                        raise
+                    payload["correction"]=str(exc)
+        return {"processed":len(ids),"proposed":len(proposed),"draft_ids":proposed}
 
-    def daily(self, hour=4):
-        """服务运行时每天执行一次。失败的空间保留队列，其他空间继续。"""
-        now = datetime.fromtimestamp(self.store.clock())
-        if now.hour != hour:
+    def run(self, space, batches=None, *, reorganize=False):
+        with self._guard:
+            if space in self._busy:
+                raise RuntimeError("本空间正在整理，请勿重复提交")
+            self._busy.add(space)
+        try:
+            if reorganize:
+                return self._reorganize(space)
+            with self.store.connection() as db:
+                end = db.execute("SELECT max(raw_id) FROM pending WHERE space=?",(space,)).fetchone()[0]
+            archived=archive(self.store,space)
+            total,drafts = 0,[]
+            while end and (batches is None or batches>0):
+                plan=self.plan(space,end)
+                if plan is None:
+                    break
+                try:
+                    result=self.stage(space,*plan)
+                except ValueError as exc:
+                    if not self.client:
+                        raise
+                    # 仅重试校验失败的批次，不跳过任何消息。
+                    retry=self.plan(space,end,str(exc))
+                    if retry is None:
+                        break
+                    plan=retry
+                    result=self.stage(space,*retry)
+                if result is not None:
+                    total+=len(plan[0])
+                    drafts.extend(result)
+                if batches is not None:
+                    batches-=1
+            self.organize_rules(space)
+            with self.store.connection(True) as db:
+                db.execute("UPDATE schedule SET failure=NULL,retry_after=NULL WHERE space=? AND failure IS NOT NULL",
+                           (space,))
+            return {"processed":total,"proposed":len(drafts),"draft_ids":drafts,"archived":archived}
+        finally:
+            with self._guard:
+                self._busy.remove(space)
+                self._progress.pop(space,None)
+
+    def daily(self, hour=4, since=None):
+        """服务只在跨过设定时刻后执行，首次启动不提前处理私人历史记录。"""
+        if hour is None:
             return {}
+        now = datetime.fromtimestamp(self.store.clock())
         day = now.date().isoformat()
         with self.store.connection() as db:
-            spaces = [r[0] for r in db.execute("""SELECT DISTINCT p.space FROM pending p
-                LEFT JOIN settings s ON s.name=p.space WHERE s.value IS NULL OR s.value<>?""",(day,))]
+            spaces = [dict(r) for r in db.execute("""SELECT x.space,s.* FROM
+                (SELECT space FROM pending UNION SELECT space FROM permanent UNION SELECT space FROM schedule) x
+                LEFT JOIN schedule s ON s.space=x.space""")]
         results = {}
-        for space in spaces:
+        for row in spaces:
+            space=row["space"]
+            at=row["at"] if row["at"] is not None else f"{hour:02d}:00"
+            if (not at or now.strftime("%H:%M") < at or row["last_day"]==day
+                or (row["retry_after"] or 0)>now.timestamp() or self.busy(space)):
+                continue
+            due=datetime.fromisoformat(day+"T"+at)
+            if since is not None and not row["failure"] and due.timestamp()<=since:
+                continue
             try:
                 results[space] = self.run(space)
                 with self.store.connection(True) as db:
-                    db.execute("INSERT OR REPLACE INTO settings VALUES (?,?)",(space,day))
+                    db.execute("""INSERT INTO schedule(space,at,last_day) VALUES(?,?,?)
+                        ON CONFLICT(space) DO UPDATE SET last_day=excluded.last_day,
+                        failure=NULL,retry_after=NULL""",(space,at,day))
             except Exception as exc:
                 results[space] = {"error":type(exc).__name__}
+                with self.store.connection(True) as db:
+                    db.execute("""INSERT INTO schedule(space,at,failure,retry_after) VALUES(?,?,?,?)
+                        ON CONFLICT(space) DO UPDATE SET failure=excluded.failure,retry_after=excluded.retry_after""",
+                        (space,at,type(exc).__name__,self.store.clock()+600))
         return results

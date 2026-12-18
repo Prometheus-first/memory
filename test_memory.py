@@ -8,7 +8,7 @@ from pathlib import Path
 
 from app import Console
 from bot_memory import Memory, Scope
-from bot_memory.retrieval import MAX_PACKET
+from bot_memory.offline import MAX_PACKET
 from bot_memory.storage import encode
 
 
@@ -41,7 +41,10 @@ class Tests(unittest.TestCase):
     def put(self,*rows):
         for line in rows:
             self.mem.record(self.scope,"user",line)
-        return self.mem.review(self.scope)
+        staged=self.mem.review(self.scope)
+        if staged["draft_ids"]:
+            return self.mem.decide(self.scope,staged["draft_ids"],accept=True)
+        return {"created":0}
 
     def find(self,text):
         return self.mem.recall(self.scope,text,force=True)["packet"]["evidence"]
@@ -68,7 +71,7 @@ class Tests(unittest.TestCase):
         self.mem.plant(self.scope,"私密","勿分享")
         for sc in (Scope("本机","乙"),Scope("其它账号","甲"),Scope("本机","甲","群A")):
             self.mem.record(sc,"user","我喜欢打球")
-            self.mem.review(sc)
+            self.mem.decide(sc,self.mem.review(sc)["draft_ids"],accept=True)
             self.assertEqual(self.mem.recall(sc,"蓝莓派")["packet"]["evidence"],[])
             self.assertEqual(self.mem.snapshot(sc)["permanent"],{})
             with self.assertRaises(ValueError):
@@ -112,8 +115,9 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.mem.record(self.scope,"user","不同","k1")
         with ThreadPoolExecutor(2) as pool:
-            results=list(pool.map(lambda x:self.mem.review(self.scope),range(2)))
-        self.assertEqual(sum(r["created"] for r in results),1)
+            results=list(pool.map(lambda _:Memory(self.path).review(self.scope),range(2)))
+        self.assertEqual(sum(r["proposed"] for r in results),1)
+        self.assertEqual(self.mem.snapshot(self.scope)["counts"]["events"],0)
 
     def test_model_no_search(self):
         llm=Scripted({"search":False})
@@ -121,12 +125,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(llm.calls),1)
         self.assertIsNone(result["packet"])
 
-    def test_model_two_rounds(self):
+    def test_model_directory_title_detail(self):
         self.put("小红喜欢打网球","小明去杭州了")
         llm=Scripted({"search":True,"query":"小红"},
-                     {"ids":[1],"follow_up":"网球"},{"ids":[1],"uncertain":False})
+                     {"ids":[1]},{"ids":[1]},{"ids":[1],"uncertain":False})
         result=Memory(self.path,llm).recall(self.scope,"她喜欢什么？")
-        self.assertEqual(len(result["rounds"]),2)
+        self.assertEqual(len(result["rounds"]),3)
+        self.assertNotIn("小明",encode(llm.calls[1][1]))
+        self.assertIn("titles",llm.calls[2][1])
+        self.assertIn("details",llm.calls[3][1])
         self.assertEqual(result["packet"]["evidence"][0]["quote"],"小红喜欢打网球")
         self.assertNotIn("杭州",encode(result["packet"]))
         self.assertNotIn("candidates",llm.calls[0][1])
@@ -143,7 +150,9 @@ class Tests(unittest.TestCase):
         rid=self.mem.record(self.scope,"user","后来和解了")
         m=Memory(self.path,Scripted(batch(rid,event("后来和解了",parent=1,state="结束"),
                                    [{"id":1,"major":"关系","minor":"友谊"}])))
-        m.review(self.scope)
+        data=m.review(self.scope)
+        self.assertEqual(m.snapshot(self.scope)["counts"]["events"],1)
+        m.decide(self.scope,data["draft_ids"],accept=True)
         data=m.detail(self.scope,1)
         self.assertEqual(len(data["nodes"]),2)
         self.assertEqual(data["item"]["minor"],"友谊")
@@ -155,19 +164,19 @@ class Tests(unittest.TestCase):
         rid=self.mem.record(self.scope,"user","我去爬山了")
         bad=batch(rid,event("我去爬山了"))
         bad["messages"][0]["events"].append(event("我去钓鱼了"))
-        m=Memory(self.path,Scripted(bad,batch(rid,event("我去爬山了"))))
+        m=Memory(self.path,Scripted(bad,bad,batch(rid,event("我去爬山了"))))
         with self.assertRaises(ValueError):
             m.review(self.scope)
         self.assertEqual(m.snapshot(self.scope)["counts"],dict(events=0,pending=1,raw=1,trees=0))
-        self.assertEqual(m.review(self.scope)["created"],1)
+        self.assertEqual(m.review(self.scope)["proposed"],1)
 
     def test_reject_unseen_parent_and_moves(self):
         space=Scope("另外一个账号","甲")
         self.put("我和小明吵架")
         rid=self.mem.record(space,"user","跟小明争执")
-        m=Memory(self.path,Scripted(batch(rid,event("跟小明争执",parent=1)),
-                                batch(rid,event("跟小明争执"),[{"id":1,"major":"其他","minor":"其他"}])))
-        for _ in range(2):
+        for invalid in (batch(rid,event("跟小明争执",parent=1)),
+                        batch(rid,event("跟小明争执"),[{"id":1,"major":"其他","minor":"其他"}])):
+            m=Memory(self.path,Scripted(invalid,invalid))
             with self.assertRaises(ValueError):
                 m.review(space)
         self.assertEqual(m.snapshot(space)["counts"]["events"],0)

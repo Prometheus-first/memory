@@ -56,3 +56,16 @@ dialog{width:min(550px,93%);border:0;border-radius:17px;padding:24px 27px;color:
 #compose .row{margin-top:8px}#compose small{font-size:12px}
 #sendChat{padding:8px 22px;gap:10px}#sendChat span{font-size:19px;line-height:1}
 @media(max-width:935px){.chatview main{height:max(520px,calc(100dvh - 185px))}#compose{width:95%;margin:5px 0 10px;padding:12px}#messages{padding:18px}.chatfoot{display:none}.bubble{max-width:95%}}
+#schedule{margin-top:10px;padding:7px 9px;font-size:12px}
+.proposal label,.draftbar label{display:flex;align-items:baseline;gap:10px;margin:0;font-size:16px;cursor:pointer}
+.draftbar label{font-size:14px}
+.proposal small{margin:5px 0 0 24px}
+.proposal .quote,.proposal .fact{margin:12px 0 10px 24px}
+.proposal button,.draftbar button{font-size:14px;padding:7px 14px}
+.proposal:has(input:checked){background:#f8fbff}
+.adjust{margin:10px 0 0 24px;padding:12px 16px;border-radius:9px;background:#f3f6fa;line-height:1.85;overflow-wrap:anywhere}
+.adjust .jump{padding:1px 5px}
+.tree button[style]:not([style^="margin-left:0px"]):before{border-radius:2px}
+header .actions{flex-wrap:wrap}
+#draftsCount:not(:empty){color:#7e5316}
+#at{margin-bottom:15px}

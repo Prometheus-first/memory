@@ -105,7 +105,14 @@ CREATE TABLE IF NOT EXISTS catalog(
  repetitions INTEGER NOT NULL, mentions INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS catalog_tree ON catalog(space,tree_id,event_id);
+CREATE INDEX IF NOT EXISTS catalog_parent ON catalog(space,parent);
 CREATE INDEX IF NOT EXISTS category_idx ON catalog(space,major,minor);
+CREATE TABLE IF NOT EXISTS tree_changes(
+ id INTEGER PRIMARY KEY, space TEXT NOT NULL, event_id INTEGER NOT NULL REFERENCES events(id),
+ branch INTEGER NOT NULL REFERENCES events(id), before_tree TEXT NOT NULL, after_tree TEXT NOT NULL,
+ before_parent INTEGER, after_parent INTEGER, reason TEXT NOT NULL, ts REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS tree_changes_event ON tree_changes(space,event_id);
 CREATE TABLE IF NOT EXISTS links(
  space TEXT NOT NULL, source INTEGER NOT NULL REFERENCES events(id),
  target INTEGER NOT NULL REFERENCES events(id), relation TEXT NOT NULL,
@@ -118,6 +125,38 @@ CREATE TABLE IF NOT EXISTS changes(
 );
 CREATE VIRTUAL TABLE IF NOT EXISTS lookup USING fts5(space, words, tokenize='unicode61');
 CREATE TABLE IF NOT EXISTS settings(name TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS chat_turns(
+ id INTEGER PRIMARY KEY, space TEXT NOT NULL, nonce TEXT NOT NULL,
+ question INTEGER NOT NULL REFERENCES raw(id), answer INTEGER NOT NULL REFERENCES raw(id),
+ refs TEXT NOT NULL, UNIQUE(space,nonce)
+);
+CREATE INDEX IF NOT EXISTS turn_history ON chat_turns(space,id);
+CREATE UNIQUE INDEX IF NOT EXISTS turn_question ON chat_turns(question);
+CREATE UNIQUE INDEX IF NOT EXISTS turn_answer ON chat_turns(answer);
+CREATE TABLE IF NOT EXISTS transcript(
+ turn_id INTEGER PRIMARY KEY REFERENCES chat_turns(id), space TEXT NOT NULL,
+ day TEXT NOT NULL, pos INTEGER NOT NULL, size INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS archive_days ON transcript(space,day,turn_id);
+CREATE INDEX IF NOT EXISTS archive_progress ON transcript(space,turn_id);
+CREATE TABLE IF NOT EXISTS dialogue_state(
+ space TEXT PRIMARY KEY, through_id INTEGER NOT NULL, cycles INTEGER NOT NULL,
+ summary TEXT NOT NULL, partial_id INTEGER NOT NULL DEFAULT 0, partial TEXT NOT NULL DEFAULT '',
+ summary_id INTEGER
+);
+CREATE TABLE IF NOT EXISTS permanent_paths(
+ rule_id INTEGER PRIMARY KEY REFERENCES permanent(id), major TEXT NOT NULL, minor TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS drafts(
+ id INTEGER PRIMARY KEY, space TEXT NOT NULL, raw_id INTEGER NOT NULL REFERENCES raw(id),
+ spec TEXT NOT NULL, status TEXT NOT NULL DEFAULT '待确认', event_id INTEGER REFERENCES events(id),
+ created REAL NOT NULL, decided REAL
+);
+CREATE INDEX IF NOT EXISTS draft_queue ON drafts(space,status,id);
+CREATE INDEX IF NOT EXISTS drafts_source ON drafts(raw_id);
+CREATE TABLE IF NOT EXISTS schedule(
+ space TEXT PRIMARY KEY, at TEXT NOT NULL, last_day TEXT, failure TEXT, retry_after REAL
+);
 """
 
 EVENT_SQL = """SELECT e.*,r.role, c.major,c.minor,c.tree_id,c.parent,c.superseded,
@@ -138,6 +177,14 @@ def rules(db, space):
         WHERE space=? AND id IN (SELECT max(id) FROM permanent WHERE space=? GROUP BY name)
         ORDER BY id""", (space, space))
     return {row["name"]: row["value"] for row in items}
+
+
+def rule_index(db, space):
+    return [dict(r) for r in db.execute("""SELECT p.id,p.name,p.value,
+        coalesce(c.major,'永固规则') AS major,coalesce(c.minor,'未分类') AS minor
+        FROM permanent p LEFT JOIN permanent_paths c ON p.id=c.rule_id
+        WHERE p.space=? AND p.id IN (SELECT max(id) FROM permanent WHERE space=? GROUP BY name)
+        ORDER BY p.id""",(space,space))]
 
 
 def by_ids(db, space, ids):
@@ -221,11 +268,16 @@ def append_event(db, space, raw, spec, now):
 class Store:
     def __init__(self, path, clock=time.time):
         self.path, self.clock = Path(path).resolve(), clock
+        self.archives = self.path.parent / "archives" / self.path.name
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connection(init=True) as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
-            for table in ("raw","events","permanent","changes","reviewed"):
+            # 旧版摘要覆盖到整个周期的末尾，NULL 表示沿用原来的 through_id。
+            db.execute("BEGIN IMMEDIATE")
+            if "summary_id" not in {row["name"] for row in db.execute("PRAGMA table_info(dialogue_state)")}:
+                db.execute("ALTER TABLE dialogue_state ADD COLUMN summary_id INTEGER")
+            for table in ("raw","events","permanent","changes","tree_changes","reviewed","chat_turns","transcript"):
                 for op in ("UPDATE","DELETE"):
                     db.execute(f"""CREATE TRIGGER IF NOT EXISTS immutable_{table}_{op}
                         BEFORE {op} ON {table} BEGIN SELECT RAISE(ABORT,'immutable'); END""")
@@ -304,5 +356,7 @@ class Store:
                                (key,eid,eid))
             moves = db.execute("SELECT before_path,after_path,ts FROM changes WHERE space=? AND event_id=?",
                                (key,eid))
-            return dict(item=item,raw=dict(raw),nodes=[dict(x) for x in nodes],
+            branches = db.execute("""SELECT branch,before_tree,after_tree,before_parent,after_parent,
+                reason,ts FROM tree_changes WHERE space=? AND event_id=? ORDER BY id""",(key,eid))
+            return dict(item=item,raw=dict(raw),nodes=[dict(x) for x in nodes],branches=[dict(x) for x in branches],
                         links=[dict(x) for x in links],moves=[dict(x) for x in moves])

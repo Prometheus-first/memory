@@ -10,6 +10,8 @@ from pathlib import Path
 
 from bot_memory import Memory, Scope, configured_client
 from bot_memory.chat import Chat
+from bot_memory.lifecycle import progress
+from bot_memory.review import draft_list, set_time
 from bot_memory.storage import EVENT_SQL, clean, encode, event_dict, rules
 
 ROOT = Path(__file__).resolve().parent
@@ -42,7 +44,9 @@ class Console:
             "我和女朋友小红因为买手机的事情吵架了。",
             "小明来劝和。","后来我和小红谈了谈，终于和好了。"]):
             self.memory.record(sc,"user",text,str(index))
-        self.memory.review(sc)
+        demo=self.memory.review(sc)
+        if demo["draft_ids"]:
+            self.memory.decide(sc,demo["draft_ids"],accept=True)
 
     def state(self,scope,request):
         with self.memory.connection() as db:
@@ -51,6 +55,11 @@ class Console:
             stats={table:db.execute(f"SELECT count(*) FROM {table} WHERE space=?",(space,)).fetchone()[0]
                    for table in ("events","raw","pending","trees")}
             fixed=rules(db,space)
+            stats["drafts"]=db.execute("SELECT count(*) FROM drafts WHERE space=? AND status='待确认'",
+                                       (space,)).fetchone()[0]
+            plan=db.execute("SELECT * FROM schedule WHERE space=?",(space,)).fetchone()
+            at=plan["at"] if plan else f"{self.hour or 0:02d}:00"
+            cycle=progress(db,space)
             stats["permanent"]=len(fixed)
             cats=[dict(r) for r in db.execute("""SELECT major,minor,count(*) AS n FROM catalog
                 WHERE space=? GROUP BY major,minor ORDER BY n DESC,major,minor""",(space,))]
@@ -59,14 +68,17 @@ class Console:
                 sql="SELECT id FROM raw WHERE space=? AND 0"
                 params=[space]
             elif view=="raw":
-                sql="""SELECT r.id,r.role,r.content,r.ts,p.method,(SELECT count(*) FROM events
+                sql="""SELECT r.id,r.role,r.content,r.ts,p.method,
+                    (SELECT count(*) FROM drafts WHERE raw_id=r.id AND status='待确认') AS proposed,
+                    (SELECT count(*) FROM events
                     WHERE raw_id=r.id) AS extracted FROM raw r LEFT JOIN reviewed p
                     ON p.raw_id=r.id WHERE r.space=? ORDER BY r.id DESC"""
                 params=[space]
             elif view=="permanent":
-                sql="""SELECT id,name,value,ts, id=(SELECT max(id) FROM permanent p2
+                sql="""SELECT id,name,value,ts,major,minor, id=(SELECT max(id) FROM permanent p2
                     WHERE p2.space=p.space AND p2.name=p.name) AS active
-                    FROM permanent p WHERE space=? ORDER BY id DESC"""
+                    FROM permanent p LEFT JOIN permanent_paths c ON p.id=c.rule_id
+                    WHERE space=? ORDER BY id DESC"""
                 params=[space]
             else:
                 sql=EVENT_SQL+" WHERE e.space=?"
@@ -77,11 +89,16 @@ class Console:
                     params.extend([clean(major,32),clean(minor,32)])
                 sql+=" ORDER BY e.id DESC"
             offset=max(0,min(10**8,int(request.get("offset",0))))
-            data=db.execute(sql+" LIMIT 31 OFFSET ?",(*params,offset))
-            entries=[dict(r) if view in ("raw","permanent") else event_dict(r) for r in data]
+            if view=="drafts":
+                entries=draft_list(db,space,offset,31)
+            else:
+                data=db.execute(sql+" LIMIT 31 OFFSET ?",(*params,offset))
+                entries=[dict(r) if view in ("raw","permanent") else event_dict(r) for r in data]
             return dict(spaces=spaces,stats=stats,categories=cats,fixed=fixed,items=entries[:30],
                         more=len(entries)>30,mode=getattr(self.memory.client,"model",None),
-                        hour=self.hour,demo=self.demo)
+                        hour=self.hour,demo=self.demo,cycle=cycle,at=at,canReorganize=bool(self.memory.client),
+                        archiveDir=str(self.memory.archives / space),
+                        busy=self.memory.reviewer.busy(space),failure=plan["failure"] if plan else None)
 
     def execute(self,request,emit=None):
         if not isinstance(request,dict):
@@ -100,6 +117,12 @@ class Console:
                 raise ValueError("找不到该空间")
         if action=="state":
             return self.state(sc,request)
+        if action=="progress":
+            with m.connection() as db:
+                return dict(cycle=progress(db,sc.key),busy=m.reviewer.busy(sc.key),organizing=m.reviewer.progress(sc.key),
+                    pending=db.execute("SELECT count(*) FROM pending WHERE space=?",(sc.key,)).fetchone()[0],
+                    drafts=db.execute("SELECT count(*) FROM drafts WHERE space=? AND status='待确认'",
+                                      (sc.key,)).fetchone()[0])
         if action=="chat_history":
             return self.chat.history(sc,request.get("before",0))
         if action=="chat":
@@ -112,7 +135,16 @@ class Console:
             m.plant(sc,request["key"],request["value"])
             return {"ok":True}
         if action=="review":
-            return m.review(sc,batches=10)
+            return m.review(sc)
+        if action=="reorganize":
+            return m.reorganize(sc)
+        if action=="decide":
+            return m.decide(sc,request["ids"],accept=request["accept"])
+        if action=="schedule":
+            if self.hour is None:
+                raise ValueError("启动参数已关闭自动整理")
+            set_time(m,sc.key,request["at"])
+            return {"ok":True}
         if action=="search":
             return m.recall(sc,request["text"],request.get("force") is True)
         raise ValueError("不支持的操作")
@@ -206,14 +238,18 @@ def make_server(console,port=0):
 
 
 def schedule(console,stop):
+    since=console.memory.clock()
+    since=since-since%60-1
     while not stop.is_set():
         try:
-            report=console.memory.reviewer.daily(console.hour)
+            now=console.memory.clock()
+            report=console.memory.reviewer.daily(console.hour,since)
+            since=now
             if report:
                 print("定时整理空间数",len(report),"失败数",sum("error" in item for item in report.values()))
         except Exception as exc:
             print("定时整理异常",type(exc).__name__)
-        stop.wait(600)
+        stop.wait(20)
 
 
 def main():
