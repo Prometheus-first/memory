@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="642" viewBox="-16 -16 1032 642" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">双层记忆与决策流程</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="642" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="642" rx="14" fill="url(#grid)"/>
+  <rect x="19" y="83" width="446" height="154" rx="17" fill="#f2f6fe" stroke="#d2dff0" stroke-width="1.35"/>
+  <rect x="506" y="83" width="446" height="154" rx="17" fill="#edf9f5" stroke="#c4e8de" stroke-width="1.35"/>
+  <rect x="393.5" y="8" width="185" height="54" rx="12.959999999999999" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(429.5 25) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7l10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/>
+  </g>
+  <text x="500" y="42.14" text-anchor="middle" font-size="21" fill="#ffffff" font-weight="700">记忆系统</text>
+  <path d="M486 62 L486 68.12 Q486 74 480.12 74 L253 74 Q242 74 242 85 L242 94" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(242 99) rotate(90)" fill="#638abf"/>
+  <rect x="167" y="99" width="150" height="48" rx="11.52" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(199 113) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="10" width="16" height="12" rx="3"/>
+  <path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/>
+  </g>
+  <text x="256" y="129.46" text-anchor="middle" font-size="19" fill="#234a89" font-weight="650">永固层</text>
+  <path d="M242 147 L242 152.61 Q242 158 236.61 158 L82.82 158 Q74 158 74 166.82 L74 171" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(74 176) rotate(90)" fill="#638abf"/>
+  <rect x="35.5" y="176" width="77" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="74" y="203.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">大类</text>
+  <path d="M112.5 198 L129.5 198" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(134.5 198) rotate(0)" fill="#638abf"/>
+  <rect x="134.5" y="176" width="77" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="173" y="203.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">小类</text>
+  <path d="M211.5 198 L228.5 198" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(233.5 198) rotate(0)" fill="#638abf"/>
+  <rect x="233.5" y="176" width="77" height="44" rx="10.559999999999999" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="272" y="203.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">事件</text>
+  <path d="M310.5 198 L326 198" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(331 198) rotate(0)" fill="#638abf"/>
+  <rect x="331" y="176" width="116" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="389" y="203.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">详细记忆</text>
+  <path d="M272 220 L272 251 Q272 262 283 262 L486 262" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M486 62 L486 68.12 Q486 74 491.88 74 L718 74 Q729 74 729 85 L729 94" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(729 99) rotate(90)" fill="#459f90"/>
+  <rect x="654" y="99" width="150" height="48" rx="11.52" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <g transform="translate(686 113) scale(.84)" fill="none" stroke="#ccf7e8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 10a9 9 0 00-15-5L3 8m0-5v5h5m-5 6a9 9 0 0015 5l3-3m0 5v-5h-5"/>
+  </g>
+  <text x="743" y="129.46" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">动态层</text>
+  <path d="M729 147 L729 152.61 Q729 158 723.61 158 L569.82 158 Q561 158 561 166.82 L561 171" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(561 176) rotate(90)" fill="#459f90"/>
+  <rect x="522.5" y="176" width="77" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="561" y="203.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">大类</text>
+  <path d="M599.5 198 L616.5 198" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(621.5 198) rotate(0)" fill="#459f90"/>
+  <rect x="621.5" y="176" width="77" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="660" y="203.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">小类</text>
+  <path d="M698.5 198 L715.5 198" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(720.5 198) rotate(0)" fill="#459f90"/>
+  <rect x="720.5" y="176" width="77" height="44" rx="10.559999999999999" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="759" y="203.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">事件</text>
+  <path d="M797.5 198 L813 198" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(818 198) rotate(0)" fill="#459f90"/>
+  <rect x="818" y="176" width="116" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="876" y="203.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">详细记忆</text>
+  <path d="M759 220 L759 251 Q759 262 748 262 L486 262" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <circle cx="486" cy="262" r="4" fill="#699b9c"/>
+  <path d="M333 262 L333 290" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(333 295) rotate(90)" fill="#72979a"/>
+  <rect x="240" y="295" width="186" height="50" rx="12" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(282.5 310) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10" cy="10" r="7"/>
+  <path d="m15.5 15.5 6 6"/>
+  </g>
+  <text x="347" y="326.12" text-anchor="middle" font-size="18" fill="#234a89" font-weight="650">记忆索引</text>
+  <path d="M333 345 L333 355.2 Q333 365 342.8 365 L486 365" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M639 262 L639 290" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(639 295) rotate(90)" fill="#72979a"/>
+  <rect x="546" y="295" width="186" height="50" rx="12" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <g transform="translate(597.5 310) scale(.84)" fill="none" stroke="#8355b4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="2" width="6" height="6" rx="1.5"/>
+  <path d="M12 8v5m-7 4v-4h14v4"/>
+  <rect x="2" y="17" width="6" height="5" rx="1"/>
+  <rect x="16" y="17" width="6" height="5" rx="1"/>
+  </g>
+  <text x="653" y="326.12" text-anchor="middle" font-size="18" fill="#623e91" font-weight="650">事件树</text>
+  <path d="M639 345 L639 355.2 Q639 365 629.2 365 L486 365" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M486 365 L486 373.16 Q486 381 478.16 381 L137 381 Q126 381 126 392 L126 399" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(126 404) rotate(90)" fill="#72979a"/>
+  <rect x="41" y="404" width="170" height="52" rx="12.48" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <g transform="translate(75.5 420) scale(.84)" fill="none" stroke="#ccf7e8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2 4 14h7l-1 8 10-13h-7z"/>
+  </g>
+  <text x="140" y="436.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">记忆唤醒</text>
+  <path d="M211 430 L244 430" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(249 430) rotate(0)" fill="#72979a"/>
+  <rect x="249" y="404" width="170" height="52" rx="12.48" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(274.5 420) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/>
+  </g>
+  <text x="348" y="436.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">相关性排序</text>
+  <path d="M419 430 L452 430" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(457 430) rotate(0)" fill="#72979a"/>
+  <rect x="457" y="404" width="154" height="52" rx="12.48" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <text x="534" y="436.12" text-anchor="middle" font-size="18" fill="#865212" font-weight="650">冲突处理</text>
+  <path d="M611 430 L644 430" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(649 430) rotate(0)" fill="#72979a"/>
+  <rect x="649" y="404" width="272" height="52" rx="12.48" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(689.5 420) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="799" y="436.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">影响模型回复与行为</text>
+  <path d="M785 456 L785 499" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(785 504) rotate(90)" fill="#72979a"/>
+  <rect x="649" y="504" width="272" height="52" rx="12.48" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(698.5 520) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 2h8l5 5v15H5V2zm8 0v6h5M9 12h6m-6 5h5"/>
+  </g>
+  <text x="799" y="536.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">产生新的互动记录</text>
+  <path d="M649 530 L600 530" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(595 530) rotate(180)" fill="#72979a"/>
+  <rect x="375" y="504" width="220" height="52" rx="12.48" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(407.5 520) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 10a9 9 0 00-15-5L3 8m0-5v5h5m-5 6a9 9 0 0015 5l3-3m0 5v-5h-5"/>
+  </g>
+  <text x="499" y="536.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">定期回顾与整理</text>
+  <path d="M485 556 L485 575 Q485 586 496 586 L965 586 Q976 586 976 575 L976 134 Q976 123 965 123 L809 123" stroke="#459f90" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(804 123) rotate(180)" fill="#459f90"/>
+</svg>

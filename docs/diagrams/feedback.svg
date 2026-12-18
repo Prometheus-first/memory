@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="465" viewBox="-16 -16 1032 465" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">事件：安慰用户失败</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="465" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="465" rx="14" fill="url(#grid)"/>
+  <path d="M526 62.5 C577.3 62.5 569.7 62.5 621 62.5" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M526 139.5 C577.3 139.5 569.7 139.5 621 139.5" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M526 216.5 C577.3 216.5 569.7 216.5 621 216.5" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M526 293.5 C577.3 293.5 569.7 293.5 621 293.5" stroke="#e9b5ac" stroke-width="2" fill="none"/>
+  <path d="M526 370.5 C577.3 370.5 569.7 370.5 621 370.5" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <path d="M259 216.5 C310.3 216.5 302.7 62.5 354 62.5" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M259 216.5 C310.3 216.5 302.7 139.5 354 139.5" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M259 216.5 C310.3 216.5 302.7 216.5 354 216.5" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M259 216.5 C310.3 216.5 302.7 293.5 354 293.5" stroke="#e9b5ac" stroke-width="2" fill="none"/>
+  <path d="M259 216.5 C310.3 216.5 302.7 370.5 354 370.5" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <rect x="621" y="30.5" width="350" height="64" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="796" y="68.28" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">工作压力较大，向机器人倾诉</text>
+  <rect x="354" y="30.5" width="172" height="64" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(391.5 52.5) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="7" r="4"/>
+  <path d="M4 21v-2a8 6 0 0116 0v2"/>
+  </g>
+  <text x="454" y="68.28" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">用户状态</text>
+  <rect x="621" y="107.5" width="350" height="64" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="796" y="145.28" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">给出了大量解决方案</text>
+  <rect x="354" y="107.5" width="172" height="64" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(383 129.5) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="454" y="145.28" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">机器人行为</text>
+  <rect x="621" y="184.5" width="350" height="64" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="796" y="222.28" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">表示只想找个人倾诉</text>
+  <rect x="354" y="184.5" width="172" height="64" rx="13" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <g transform="translate(391.5 206.5) scale(.84)" fill="none" stroke="#b47620" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 2h8l5 5v15H5V2zm8 0v6h5M9 12h6m-6 5h5"/>
+  </g>
+  <text x="454" y="222.28" text-anchor="middle" font-size="17" fill="#865212" font-weight="650">用户反馈</text>
+  <rect x="621" y="261.5" width="350" height="64" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="796" y="299.28" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">用户表现出不耐烦</text>
+  <rect x="354" y="261.5" width="172" height="64" rx="13" fill="#ffedeb" stroke="#e9b5ac" stroke-width="1.35"/>
+  <text x="440" y="299.28" text-anchor="middle" font-size="17" fill="#933e36" font-weight="650">事件结果</text>
+  <rect x="621" y="338.5" width="350" height="64" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="796" y="364.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">在类似情况下，可以先倾听，</text>
+  <text x="796" y="387.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">再判断对方是否需要具体建议。</text>
+  <rect x="354" y="338.5" width="172" height="64" rx="13" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <g transform="translate(391.5 360.5) scale(.84)" fill="none" stroke="#8355b4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m4 12 5 5L20 6"/>
+  </g>
+  <text x="454" y="376.28" text-anchor="middle" font-size="17" fill="#623e91" font-weight="650">总结经验</text>
+  <rect x="29" y="181.5" width="230" height="70" rx="13" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <text x="144" y="222.96" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">事件：安慰用户失败</text>
+</svg>

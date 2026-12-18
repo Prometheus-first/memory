@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="257" viewBox="-16 -16 1032 257" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">从活跃到沉睡，再到重新唤醒</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="257" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="257" rx="14" fill="url(#grid)"/>
+  <rect x="53" y="34" width="180" height="58" rx="13" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <text x="143" y="69.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">活跃记忆</text>
+  <path d="M233 63 L286 63" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(291 63) rotate(0)" fill="#72979a"/>
+  <rect x="291" y="34" width="180" height="58" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="381" y="69.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">普通记忆</text>
+  <path d="M471 63 L524 63" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(529 63) rotate(0)" fill="#72979a"/>
+  <rect x="529" y="34" width="180" height="58" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="619" y="69.12" text-anchor="middle" font-size="18" fill="#234a89" font-weight="650">低活跃记忆</text>
+  <path d="M709 63 L762 63" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(767 63) rotate(0)" fill="#72979a"/>
+  <rect x="767" y="34" width="180" height="58" rx="13" fill="#edf3f4" stroke="#ccdadc" stroke-width="1.35"/>
+  <text x="857" y="69.12" text-anchor="middle" font-size="18" fill="#496168" font-weight="650">沉睡记忆</text>
+  <path d="M857 92 L857 156 Q857 167 846 167 L667 167" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(662 167) rotate(180)" fill="#459f90"/>
+  <rect x="338" y="139" width="324" height="56" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(386.5 157) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 2 4 14h7l-1 8 10-13h-7z"/>
+  </g>
+  <text x="514" y="173.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">特定条件出现后重新唤醒</text>
+</svg>

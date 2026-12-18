@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-labelledby="title desc" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="title">主 Agent 与检索子 Agent 的分工</title>
+  <desc id="desc">主 Agent 先看本轮问题、永固规则和最近对话，能回答时直接回复。需要往事时，程序检索并排序，子 Agent 筛选证据，可补查一次，程序复核后把有限原文返回主 Agent。</desc>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+    <marker id="blue" markerWidth="10" markerHeight="10" orient="auto" refX="9" refY="5" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#638abf"/>
+    </marker>
+    <marker id="teal" markerWidth="10" markerHeight="10" orient="auto" refX="9" refY="5" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#298976"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="400" rx="14" fill="#fcfefe"/>
+  <rect width="1000" height="400" rx="14" fill="url(#grid)"/>
+  <rect x="21" y="184" width="958" height="195" rx="18" fill="#edf9f5" stroke="#c4e8de"/>
+  <g stroke-width="1.5">
+    <rect x="52" y="38" width="190" height="58" rx="13" fill="#fff" stroke="#b3c9ee"/>
+    <rect x="337" y="20" width="326" height="94" rx="16" fill="#123e43" stroke="#123e43"/>
+    <rect x="758" y="38" width="190" height="58" rx="13" fill="#e7effd" stroke="#b3c9ee"/>
+    <rect x="47" y="222" width="200" height="86" rx="13" fill="#fff" stroke="#b8dcd3"/>
+    <rect x="282" y="222" width="200" height="86" rx="13" fill="#fff" stroke="#b8dcd3"/>
+    <rect x="518" y="222" width="200" height="86" rx="13" fill="#ddf4ee" stroke="#87cbbd"/>
+    <rect x="753" y="222" width="200" height="86" rx="13" fill="#fff" stroke="#b8dcd3"/>
+  </g>
+  <g fill="none" stroke-width="2.3" stroke-linecap="round">
+    <g stroke="#638abf" marker-end="url(#blue)">
+      <path d="M243 67H334"/>
+      <path d="M664 67H755"/>
+    </g>
+    <g stroke="#298976" marker-end="url(#teal)">
+      <path d="M405 115V142Q405 156 391 156H161Q147 156 147 170V219"/>
+      <path d="M248 265H279"/>
+      <path d="M483 265H515"/>
+      <path d="M719 265H750"/>
+      <path d="M853 221V170Q853 156 839 156H609Q595 156 595 142V117"/>
+      <path d="M618 309V332Q618 346 604 346H161Q147 346 147 332V311" stroke-dasharray="5 6"/>
+    </g>
+  </g>
+  <rect x="256" y="325" width="253" height="40" fill="#edf9f5"/>
+  <g text-anchor="middle">
+    <g font-size="21" font-weight="650" fill="#234a89">
+      <text x="147" y="75">用户消息</text>
+      <text x="500" y="58" fill="#fff" font-size="23">主 Agent</text>
+      <text x="853" y="75">流式回复</text>
+    </g>
+    <text x="500" y="89" font-size="17" fill="#bde6df">永固规则 · 最近 5 轮对话</text>
+    <g font-size="17" fill="#116859">
+      <text x="266" y="140">需要回忆时提交检索词</text>
+      <text x="734" y="140">返回至多 5 条依据</text>
+      <text x="382" y="352">线索不足时可补查一次</text>
+    </g>
+    <g font-size="20" font-weight="650" fill="#124e47">
+      <text x="147" y="257">本地检索</text>
+      <text x="382" y="257">关联与排序</text>
+      <text x="618" y="257">检索子 Agent</text>
+      <text x="853" y="257">程序复核</text>
+    </g>
+    <g font-size="16" fill="#43666a">
+      <text x="147" y="287">全文索引与近期事件</text>
+      <text x="382" y="287">每轮至多 18 条候选</text>
+      <text x="618" y="287">只读筛选事件编号</text>
+      <text x="853" y="287">检查规则与历史版本</text>
+    </g>
+  </g>
+</svg>

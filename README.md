@@ -1,106 +1,149 @@
-# 模型记忆 · 独立工作台
+# Memory · 对话 Agent 的长期记忆系统
 
-双击 **启动记忆系统.cmd**。首次使用默认打开离线版 http://127.0.0.1:8876/ 。配置模型后打开 http://127.0.0.1:8877/ ，左下角显示当前模型名称。重复双击可以重新打开正在运行的页面。仅依赖 Python 3.10+ 标准库和带 FTS5 的 SQLite。
+Memory 是一个可嵌入 Python 应用的长期记忆库，自带本地可视化工作台。它把分散在多次对话里的消息串成事件树，记录事情的进展和用户偏好的变化。
 
-工作台独立运行，没有微信接口、消息发送、自动聊天或开机自启动。启动脚本在找到 `model.local.json` 时使用模型版，否则使用离线版。两套数据库相互隔离。请将本地配置与 `data/` 下的聊天记录和记忆留在本机。
+**主 Agent 负责对话，检索子 Agent 按需查找往事。** 无论记忆库有多大，每轮对话最多带回 5 条动态记忆。你可以在工作台逐条查看它们的来源和原话。
 
-## 模型版快速上手
+[快速开始](#快速开始) · [系统架构](#系统架构) · [接入模型](#接入模型) · [Python 接口](#python-接口) · [设计图册](docs/design.md)
 
-左侧「对话」可以直接和已配置的模型聊天。回车发送，Shift + 回车换行。每个空间有独立的对话记录。点击回复下方的事件编号可查看本轮检索到的原文。对话直达地址为 http://127.0.0.1:8877/#chat 。
+![主 Agent 根据近期对话决定是否需要回忆。程序检索、排序，子 Agent 筛选，程序复核后把原文依据交给主 Agent](docs/diagrams/chat-recall.svg)
 
-主模型获得当前问题、当前空间的永固规则和最近五轮截短的对话。如需回忆，它会请求独立检索，收到筛选过的证据再回复。成功的一问一答一起写入原始记录。可点「立即整理」或等到定时整理时提取长期事件。对话会发往配置的模型服务，不连接微信。
+## 快速开始
 
-1. 在「动态层」点「试填一条练琴的例子」，也可以点「录入记录」写自己的话。
-2. 点「保存并整理」，等页面显示事件和原文依据。如果服务偶尔断开，程序会自动重试一次。仍失败时直接点「立即整理」，不用再输入相同内容。
-3. 左侧进入「记忆唤醒」，点「我周六一般去哪里练琴？」再点「查找记忆」。默认直接查证据；取消勾选后由模型决定要不要检索。当前工作台只展示记忆依据，不生成聊天回复。
+运行环境为 **Python 3.10+** 和支持 **FTS5** 的 SQLite。项目只依赖 Python 标准库，离线体验无需 API Key。
 
-模型模式会将输入和相关记录发送到配置的网关。请用允许发送的素材。保留在 8876 的离线库不会自动发给模型。
-
-## 离线版示例（8876）
-
-1. 首次进入示例空间。在动态层点“小红”的争执事件。右侧可以切换分支、回看对应原文、查看分类和权重依据。
-2. 进入记忆唤醒。用“我又和她吵架了”查看检索结果，点事件编号回溯。再用“早上好”测试跳过检索。点“查看本次返回的数据”可查看检索轮数及证据包。测试问题不会存成原文。
-3. 在左侧切到“我的空间”。点“录入记录”，分别保存“我喜欢弹琴”和“我现在不喜欢弹琴了”。点“立即整理”。在记忆唤醒里分别查“弹琴”和“我以前喜欢弹琴吗？”。前者默认只看有效状态，后者允许调出历史版本。
-
-录入只会追加原文。没有生成事件的内容也能从“原始记录”找到。动态事件由整理过程提取。永固层单独人工植入，使用同名规则追加新版本。以示例中的“弹琴偏好”为规则名称时，同名动态事实将不再进入检索结果。
-
-原文与永久规则会留在本机，请先用测试材料。空间由同一台电脑上的管理者选择，方便分隔实验数据，不提供多用户登录权限。数据库未加密。不要把工作台代理到公网。
-
-## 从命令行启动与定时整理
-
-在此目录打开 PowerShell。
-
-```powershell
-[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$OutputEncoding = [Console]::OutputEncoding
+```sh
+git clone https://github.com/Prometheus-first/memory.git
+cd memory
 python -B app.py --open
 ```
 
-- 默认监听 127.0.0.1:8876，端口被占用时可以运行 `python -B app.py --port 0 --open`，程序会选择一个空闲端口。
-- 默认服务运行时每隔 10 分钟检查一次。当地时间凌晨 4 点这一小时按空间执行一次增量整理，有待整理原文时才工作。关机或关闭程序期间不运行，也不会安装计划任务。可用 `--hour 22` 修改时段，或用 `--no-schedule` 只允许手动整理。
-- 每次手动操作最多处理 10 批，每批最多 6 条原文。超长原文单独处理。定时整理最多处理 100 批。剩余记录仍留在队列里。
-- 可用 `--no-demo` 禁止首次创建示例。示例空间与个人空间完全分开。
-- 默认本地规则库在 `data/local.sqlite3`，启用模型后使用另一份 `data/model.sqlite3`，不会自动把离线录入的数据交给模型。可用 `--db` 显式选择实验数据库。备份前停止服务，再整体复制 data 目录。
+Windows 用户也可以下载并解压项目，双击 `启动记忆系统.cmd`。如果系统使用 `python3` 命令，请将上面的 `python` 换成 `python3`。
 
-## 可选的模型整理和检索
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 查看记忆如何关联 | 打开 [离线工作台](http://127.0.0.1:8876/)，在「示例空间 → 动态层」选择一个事件，查看原文和事件树。 |
+| 验证检索结果 | 在「记忆唤醒」点选「我又和她吵架了」，再点「测试唤醒」。示例库会找回争执、劝和与和好三条记录，点击事件编号可回看原文。 |
+| 记录自己的内容 | 切到「我的空间」，点击「录入记录」并保存，再点「立即整理」。整理后的事件才能被长期检索找到。 |
+| 和带记忆的 Agent 聊天 | [接入模型](#接入模型)后，进入「对话」。离线版用本地规则演示记忆流程，不生成聊天回复。 |
 
-默认本地规则识别少量常见中文模式，用于验证完整数据流程。它能做简单分词、偏好更新和事件挂接，不能可靠地理解任意上下文，不能替代模型分类。离线模式的可信度是预设估计。
+## 系统架构
 
-模型模式使用兼容 Chat Completions 的模型服务，聊天接收流式正文，整理和独立检索使用 JSON。启用后，相关原文、候选记忆和规则可能会发给所配置的服务。只对允许这样处理的测试资料启用。
+系统把**必须遵守的规则**和**会随时间变化的经历**分开管理。两层记忆各有自己的写入权限，底层保留可核查的原始记录。
 
-将 `model.example.json` 复制为 `model.local.json`，只在副本中替换占位地址和模型名称。建议将 `api_key` 留空，用下面的命令临时设置环境变量 `MEMORY_API_KEY`。直接填在 JSON 的 `api_key` 字段中的密钥会以明文保存。请勿提交密钥和本地配置。
+![双层记忆架构原图。永固层和动态层参与记忆唤醒，交互产生的新记录经整理回到动态层](docs/diagrams/architecture.svg)
+
+*上图是最初的架构设计。当前版本把多级目录用于动态层，永固层按规则名管理版本。*
+
+| 组成 | 谁来写入 | 如何影响对话 |
+| --- | --- | --- |
+| **永固层** | 由人植入规则，同名更新保留旧版本 | 当前生效的规则随每轮对话传给主 Agent。程序会从检索结果中过滤掉与规则同名的动态事实。 |
+| **动态层** | 模型或本地规则从原文中提取事件 | 当新旧偏好使用相同的属性名时，新值生效，旧值仍可用于历史查询。 |
+| **原始记录** | 手动录入的消息、成功完成的对话 | 保存来源、角色和时间。分类调整只更新目录和索引，原话与已写入的事件保持不变。 |
+
+### 一条消息如何成为记忆
+
+![记忆写入流程。原始记录经回顾后判断是否有用，再提取事件、分类、关联已有事件并建立索引](docs/diagrams/ingestion.svg)
+
+**保存和整理分开进行。** 一条原文可以提取出 0 到 3 个事件。整理时，程序核对摘录是否逐字来自原文，并检查关联的事件编号。校验失败会回滚该批次，原文留在队列里，可以直接重试。
+
+**分类回答“这属于哪一类”，事件树回答“这件事后来怎样了”。** 分类可以随新资料调整。同一件事的后续可以挂在已有节点下，相关但独立的事件可以互相链接。[查看事件树与索引设计](docs/design.md#事件树与索引)
+
+### 一次对话如何唤醒记忆
+
+主 Agent 先看当前消息、永固规则和最近 **5 轮**对话，每条历史消息最多取前 700 个字符。上下文足够时直接回复。需要往事时，它生成检索词，让只读的检索子 Agent 在独立上下文中筛选候选事件。
+
+程序用 SQLite FTS5、近期事件和事件关联查找候选，每轮最多选出 **18 条**，可以补查一次。主 Agent 最多收到 **5 条**带来源的摘录，整个动态记忆包不超过 **1,500 个字符**。没有可靠依据时，提示词要求模型说明不确定性或追问。
+
+[浏览完整设计图册](docs/design.md) · [查看主 Agent 提示词](bot_memory/chat.py) · [查看检索与整理提示词](bot_memory/models.py)
+
+## 接入模型
+
+模型服务需兼容 Chat Completions，支持流式回复和 JSON 输出。将 [`model.example.json`](model.example.json) 复制为 `model.local.json`，在副本中填写服务的 `base_url` 和 `model`，将 `api_key` 留空。
+
+**Windows · PowerShell**
 
 ```powershell
-[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$OutputEncoding = [Console]::OutputEncoding
 $env:MEMORY_LLM_CONFIG = (Resolve-Path .\model.local.json).Path
 $env:MEMORY_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "API Key" -AsSecureString)).Password
-python -B app.py --port 8877 --no-schedule --open
+python -B app.py --port 8877 --open
 ```
 
-命令行不设置 MEMORY_LLM_CONFIG 或 MEMORY_BASE_URL 时，运行 python -B app.py --open 可单独启动离线版。双击启动文件优先使用本机模型配置。不会读取其它项目的密钥。
+<details>
+<summary>macOS / Linux · Bash</summary>
 
-## 模块分工
+```bash
+export MEMORY_LLM_CONFIG="$PWD/model.local.json"
+read -rsp "API Key: " MEMORY_API_KEY
+echo
+export MEMORY_API_KEY
+python3 -B app.py --port 8877 --open
+```
 
-| 文件 | 作用 |
-| --- | --- |
-| bot_memory/storage.py | SQLite、只追加记录、版本、索引、事件关系和分类移动历史 |
-| bot_memory/review.py | 整理队列、模型结果校验、事件提取、同树分支及定时整理 |
-| bot_memory/retrieval.py | 分词检索、关联扩展、相关性排序、独立检索子 Agent 与证据包 |
-| bot_memory/models.py | 三类独立提示词和可选模型客户端 |
-| bot_memory/__init__.py | 公开的 Python 调用入口 |
-| app.py、web/ | 只在本机提供的管理界面 |
-| test_memory.py、benchmark.py | 回归测试及五万条合成事件基准 |
+</details>
 
-## Python 调用
+打开 [模型工作台的对话页](http://127.0.0.1:8877/#chat)，按 Enter 发送，Shift + Enter 换行。「本轮检索」列出交给主 Agent 的事件，点击编号可回看依据。想单独检查检索效果，可以在「记忆唤醒」提问，测试问题不会写入记忆。
+
+> [!IMPORTANT]
+> 模型版会把对话、相关原文和规则发往你配置的服务。离线版与模型版默认分别使用 `data/local.sqlite3` 和 `data/model.sqlite3`，两者不会自动同步。数据库未加密，工作台只适合本机使用。请勿上传 `data/` 或 `model.local.json`。
+
+## Python 接口
+
+在仓库根目录就能调用记忆库，无需启动网页。下面的代码用本地规则验证偏好更新与历史查询。
 
 ```python
 from bot_memory import Memory, Scope
 
-m = Memory("data/experiment.sqlite3")
-scope = Scope("实验一", "甲")
-m.plant(scope, "隐私", "私人信息只在本空间使用。")
-m.record(scope, "user", "昨天我和小红吵架了", external_id="sample-001")
-m.record(scope, "user", "小明来劝和", external_id="sample-002")
-print(m.review(scope))
-print(m.recall(scope, "我又和她吵架了"))
-print(m.snapshot(scope))
+memory = Memory("data/demo.sqlite3")
+scope = Scope(account="demo", user="reader")
+
+memory.record(scope, "user", "我喜欢弹琴。", external_id="m1")
+memory.record(scope, "user", "我现在不喜欢弹琴了。", external_id="m2")
+memory.review(scope)
+
+for question in ("弹琴", "我以前喜欢弹琴吗？"):
+    result = memory.recall(scope, question, force=True)
+    for item in result["packet"]["evidence"]:
+        status = "历史" if item["historical"] else "当前"
+        print(question, status, item["quote"])
 ```
 
-- Scope 的账号、用户和可选会话标识共同构成数据边界。所有数据库查询均由程序决定范围，模型只接收本次允许的候选。向量服务、跨空间共享和跨账号推断均未启用。
-- record 支持 user、assistant 两种原始发言来源。相同空间、角色、external_id 的一致投递会返回原编号。相同编号对应不同内容会报错。
-- 原文、原始事件、规则版本和改分类历史禁止常规更新与删除。可变目录、索引和当前事实状态单独保存。以原文编号及连续摘录验证来源。整理批次若出现伪造引用、越权编号、漏项或格式异常，该批回滚，可以再次整理。已提交的较早批次不受影响。
-- 模型整理可生成大类和小类、挂接同一事件树、建立跨树关系、建议移动相关历史候选。当前仅做局部调整。旧树的全局拆分、合并、通用反思和自动纠错尚未实现。模型输出有原文引用也可能理解有误。
-- recall 的路由只看当前输入、永固规则与最近 5 条原文片段。强制检索可用 force=True。尚未整理的原文不会出现在长期证据包中。
-- 检索基于 FTS5 字词、少量中文同义词、在用事实、时间、事件树以及显式关联。模型模式可重新表达查询并额外检索一次。每轮最多 18 条候选，最终动态证据包最多 5 条、JSON 1500 字符。永固规则单独返回，不计入动态包。子 Agent 不可调用写入操作。
-- 永固规则按名称更新。同键动态事实有确定性过滤。不同措辞的语义冲突没有全面自动裁决。工作台不执行行为决策。
-- 时间衰减影响排序，不会删除原文。重复陈述可以产生印证，重复检索不会增加权重。分数是第一版启发式参数，尚未做校准。
+第一次查询只返回当前偏好。第二次查询会同时返回新旧两条记录，旧记录带有 `historical=True`。这里的 `force=True` 跳过是否需要检索的判断，`recall()` 返回依据，回复由调用方生成。
 
-## 验证
+<details>
+<summary>空间隔离、重复投递与更多接口</summary>
 
-```powershell
+- `Scope(account, user, room="")` 由宿主应用指定。账号、用户和可选会话共同决定数据范围。工作台允许本机管理者切换空间，未提供多用户登录。
+- `record()` 支持 `user` 和 `assistant`。同一空间、角色和 `external_id` 下重复提交相同内容会返回原编号，内容不一致会报错。
+- `plant(scope, name, value)` 写入永固规则。名称一致时程序可以直接处理优先级，措辞不同的语义冲突仍可能漏判。
+- `detail(scope, event_id)` 返回事件、原文、树节点与分类变更。使用 `snapshot(scope)` 查看该空间的计数、规则和最近记录。
+- 已设置模型环境变量时，可从 `bot_memory` 导入 `configured_client`，用 `Memory("data/demo-model.sqlite3", client=configured_client())` 启用模型整理和检索。
+
+</details>
+
+## 运行与开发
+
+<details>
+<summary>定时整理、端口与备份</summary>
+
+服务运行时每 10 分钟检查一次，默认在本地时间 04:00–04:59 按空间整理待处理记录。一次手动整理最多处理 10 批，定时整理最多处理 100 批，每批至多 6 条原文。其余记录继续排队。
+
+| 启动参数 | 用途 |
+| --- | --- |
+| `--hour 22` / `--no-schedule` | 改为晚上 10 点整理，或关闭自动整理 |
+| `--port 0 --open` | 自动选择空闲端口并打开浏览器 |
+| `--no-demo` | 在新库中跳过示例数据 |
+| `--db PATH` | 指定数据库文件，覆盖默认的分库路径 |
+
+Windows 启动脚本检测到 `model.local.json` 会进入模型版。通过终端临时设置密钥时，请在同一终端启动。要单独运行离线版，请在未设置 `MEMORY_LLM_CONFIG` 和 `MEMORY_BASE_URL` 的终端执行 `python -B app.py --open`。备份前先停止服务，再完整复制 `data/`。
+
+</details>
+
+[存储与版本](bot_memory/storage.py) · [事件整理](bot_memory/review.py) · [检索与排序](bot_memory/retrieval.py) · [对话调度](bot_memory/chat.py) · [本地服务](app.py)
+
+```sh
 python -B -m unittest -v
 python -B benchmark.py
 ```
 
-测试和基准使用临时数据库，不读取实际资料，模型调用使用预设测试响应。基准耗时只包括本地检索，不能推算外部服务耗时。
+测试和基准使用临时数据库。基准脚本写入 50,000 条合成事件，测量本地检索耗时，不包含外部模型延迟。

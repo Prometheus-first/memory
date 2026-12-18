@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="173" viewBox="-16 -16 1032 173" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">从层级到详细记忆</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="173" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="173" rx="14" fill="url(#grid)"/>
+  <text x="100" y="32" text-anchor="middle" font-size="16" fill="#597379" font-weight="600">第一层</text>
+  <rect x="20" y="55" width="160" height="58" rx="13" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(60 74) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7l10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/>
+  </g>
+  <text x="114" y="89.78" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">记忆层</text>
+  <path d="M180 84 L215 84" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(220 84) rotate(0)" fill="#72979a"/>
+  <text x="300" y="32" text-anchor="middle" font-size="16" fill="#597379" font-weight="600">第二层</text>
+  <rect x="220" y="55" width="160" height="58" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(268.5 74) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="314" y="89.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">大类</text>
+  <path d="M380 84 L415 84" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(420 84) rotate(0)" fill="#72979a"/>
+  <text x="500" y="32" text-anchor="middle" font-size="16" fill="#597379" font-weight="600">第三层</text>
+  <rect x="420" y="55" width="160" height="58" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(468.5 74) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="514" y="89.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">小类</text>
+  <path d="M580 84 L615 84" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(620 84) rotate(0)" fill="#72979a"/>
+  <text x="700" y="32" text-anchor="middle" font-size="16" fill="#597379" font-weight="600">第四层</text>
+  <rect x="620" y="55" width="160" height="58" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(668.5 74) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 2h8l5 5v15H5V2zm8 0v6h5M9 12h6m-6 5h5"/>
+  </g>
+  <text x="714" y="89.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">事件</text>
+  <path d="M780 84 L815 84" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(820 84) rotate(0)" fill="#72979a"/>
+  <text x="900" y="32" text-anchor="middle" font-size="16" fill="#597379" font-weight="600">第五层</text>
+  <rect x="820" y="55" width="160" height="58" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(834.5 74) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+  <path d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0"/>
+  </g>
+  <text x="914" y="89.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">详细记忆内容</text>
+</svg>

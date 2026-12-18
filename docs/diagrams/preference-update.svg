@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="148" viewBox="-16 -16 1032 148" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">偏好随时间发生变化</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="148" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="148" rx="14" fill="url(#grid)"/>
+  <rect x="25" y="26" width="449" height="64" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(121.78 48) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3 2"/>
+  </g>
+  <text x="263.5" y="63.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">2025年：我最喜欢玩王者荣耀</text>
+  <path d="M474 58 L521 58" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(526 58) rotate(0)" fill="#72979a"/>
+  <rect x="526" y="26" width="449" height="64" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(580.28 48) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3 2"/>
+  </g>
+  <text x="764.5" y="63.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">2026年：我现在已经不喜欢玩王者荣耀了</text>
+</svg>

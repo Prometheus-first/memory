@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="696" viewBox="-16 -16 1032 696" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">争吵事件的分支与汇合</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="696" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="696" rx="14" fill="url(#grid)"/>
+  <rect x="307" y="22" width="386" height="50" rx="12" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <text x="360" y="53" text-anchor="middle" font-size="17" fill="#a6e7db" font-weight="700">12:00</text>
+  <text x="538" y="53" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="600">因某件事产生分歧</text>
+  <path d="M500 72 L500 105" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(500 110) rotate(90)" fill="#72979a"/>
+  <rect x="307" y="110" width="386" height="50" rx="12" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <text x="360" y="141" text-anchor="middle" font-size="17" fill="#865212" font-weight="700">12:03</text>
+  <text x="538" y="141" text-anchor="middle" font-size="18" fill="#865212" font-weight="600">双方发生争吵</text>
+  <path d="M500 160 L500 173 Q500 184 489 184 L275 184 Q264 184 264 195 L264 205" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(264 210) rotate(90)" fill="#459f90"/>
+  <path d="M500 160 L500 173 Q500 184 511 184 L725 184 Q736 184 736 195 L736 205" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(736 210) rotate(90)" fill="#638abf"/>
+  <rect x="80" y="210" width="368" height="50" rx="12" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="133" y="241" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="700">12:04</text>
+  <text x="302" y="241" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="600">小明前来劝和</text>
+  <rect x="552" y="210" width="368" height="50" rx="12" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="605" y="241" text-anchor="middle" font-size="17" fill="#234a89" font-weight="700">12:04</text>
+  <text x="774" y="241" text-anchor="middle" font-size="18" fill="#234a89" font-weight="600">小红离开现场</text>
+  <path d="M264 260 L264 297" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(264 302) rotate(90)" fill="#459f90"/>
+  <rect x="80" y="302" width="368" height="50" rx="12" fill="#ffedeb" stroke="#e9b5ac" stroke-width="1.35"/>
+  <text x="133" y="333" text-anchor="middle" font-size="17" fill="#933e36" font-weight="700">12:05</text>
+  <text x="302" y="333" text-anchor="middle" font-size="18" fill="#933e36" font-weight="600">情绪失控发生打架</text>
+  <path d="M264 352 L264 389" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(264 394) rotate(90)" fill="#459f90"/>
+  <rect x="80" y="394" width="368" height="50" rx="12" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="133" y="425" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="700">13:00</text>
+  <text x="302" y="425" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="600">双方冷静下来</text>
+  <path d="M736 260 L736 389" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(736 394) rotate(90)" fill="#638abf"/>
+  <rect x="552" y="394" width="368" height="50" rx="12" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="605" y="425" text-anchor="middle" font-size="17" fill="#234a89" font-weight="700">14:00</text>
+  <text x="774" y="425" text-anchor="middle" font-size="18" fill="#234a89" font-weight="600">小红发来消息</text>
+  <path d="M264 444 L264 461 Q264 472 275 472 L500 472" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M736 444 L736 461 Q736 472 725 472 L500 472" stroke="#638abf" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M500 472 L500 493" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(500 498) rotate(90)" fill="#72979a"/>
+  <rect x="307" y="498" width="386" height="50" rx="12" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="360" y="529" text-anchor="middle" font-size="17" fill="#243f49" font-weight="700">18:00</text>
+  <text x="538" y="529" text-anchor="middle" font-size="18" fill="#243f49" font-weight="600">双方进行沟通</text>
+  <path d="M500 548 L500 585" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(500 590) rotate(90)" fill="#72979a"/>
+  <rect x="307" y="590" width="386" height="50" rx="12" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <text x="360" y="621" text-anchor="middle" font-size="17" fill="#ccf7e8" font-weight="700">第二天</text>
+  <text x="538" y="621" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="600">双方和解</text>
+</svg>

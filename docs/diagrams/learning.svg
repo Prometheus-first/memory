@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="258" viewBox="-16 -16 1032 258" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">行为、反馈与经验的循环</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="258" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="258" rx="14" fill="url(#grid)"/>
+  <rect x="25" y="26" width="198.5" height="60" rx="13" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(75.75 46) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="138.25" y="61.78" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">真实互动</text>
+  <path d="M223.5 56 L270.5 56" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(275.5 56) rotate(0)" fill="#72979a"/>
+  <rect x="275.5" y="26" width="198.5" height="60" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="374.75" y="61.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">机器人行为</text>
+  <path d="M474 56 L521 56" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(526 56) rotate(0)" fill="#72979a"/>
+  <rect x="526" y="26" width="198.5" height="60" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="625.25" y="61.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">用户反馈</text>
+  <path d="M724.5 56 L771.5 56" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(776.5 56) rotate(0)" fill="#72979a"/>
+  <rect x="776.5" y="26" width="198.5" height="60" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="875.75" y="61.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">形成自身经历</text>
+  <path d="M875.75 86 L875.75 135" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(875.75 140) rotate(90)" fill="#72979a"/>
+  <rect x="776.5" y="140" width="198.5" height="60" rx="13" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <text x="875.75" y="175.78" text-anchor="middle" font-size="17" fill="#623e91" font-weight="650">定期反思总结</text>
+  <path d="M776.5 170 L729.5 170" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(724.5 170) rotate(180)" fill="#72979a"/>
+  <rect x="526" y="140" width="198.5" height="60" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="625.25" y="175.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">形成临时处事经验</text>
+  <path d="M526 170 L479 170" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(474 170) rotate(180)" fill="#72979a"/>
+  <rect x="275.5" y="140" width="198.5" height="60" rx="13" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <text x="374.75" y="175.78" text-anchor="middle" font-size="17" fill="#865212" font-weight="650">后续互动验证</text>
+  <path d="M275.5 170 L228.5 170" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(223.5 170) rotate(180)" fill="#72979a"/>
+  <rect x="25" y="140" width="198.5" height="60" rx="13" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <text x="124.25" y="175.78" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">强化或修正经验</text>
+  <path d="M124.25 140 L124.25 124 Q124.25 113 135.25 113 L363.75 113 Q374.75 113 374.75 102 L374.75 91" stroke="#459f90" stroke-width="2.4" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(374.75 86) rotate(-90)" fill="#459f90"/>
+</svg>

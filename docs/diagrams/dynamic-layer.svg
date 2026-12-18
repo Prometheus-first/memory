@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="674" viewBox="-16 -16 1032 674" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">动态层目录示例</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="674" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="674" rx="14" fill="url(#grid)"/>
+  <path d="M551 78 C610.94 78 602.06 51 662 51" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M551 78 C610.94 78 602.06 105 662 105" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M551 186 C610.94 186 602.06 159 662 159" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M551 186 C610.94 186 602.06 213 662 213" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M551 294 C610.94 294 602.06 267 662 267" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M551 294 C610.94 294 602.06 321 662 321" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M551 402 C610.94 402 602.06 375 662 375" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <path d="M551 402 C610.94 402 602.06 429 662 429" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <path d="M551 537 C610.94 537 602.06 483 662 483" stroke="#ccdadc" stroke-width="2" fill="none"/>
+  <path d="M551 537 C610.94 537 602.06 537 662 537" stroke="#ccdadc" stroke-width="2" fill="none"/>
+  <path d="M551 537 C610.94 537 602.06 591 662 591" stroke="#ccdadc" stroke-width="2" fill="none"/>
+  <path d="M216 307.5 C275.94 307.5 267.06 78 327 78" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M216 307.5 C275.94 307.5 267.06 186 327 186" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M216 307.5 C275.94 307.5 267.06 294 327 294" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M216 307.5 C275.94 307.5 267.06 402 327 402" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <path d="M216 307.5 C275.94 307.5 267.06 537 327 537" stroke="#ccdadc" stroke-width="2" fill="none"/>
+  <rect x="662" y="29" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="56.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">小明</text>
+  <rect x="662" y="83" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="110.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">小红</text>
+  <rect x="327" y="56" width="224" height="44" rx="10.559999999999999" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(390.5 68) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="83.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">人际关系</text>
+  <rect x="662" y="137" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="164.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">游戏</text>
+  <rect x="662" y="191" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="218.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">电影</text>
+  <rect x="327" y="164" width="224" height="44" rx="10.559999999999999" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(407.5 176) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="191.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">娱乐</text>
+  <rect x="662" y="245" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="272.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">饮食</text>
+  <rect x="662" y="299" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="326.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">作息</text>
+  <rect x="327" y="272" width="224" height="44" rx="10.559999999999999" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <g transform="translate(390.5 284) scale(.84)" fill="none" stroke="#b47620" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="299.78" text-anchor="middle" font-size="17" fill="#865212" font-weight="650">日常生活</text>
+  <rect x="662" y="353" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="380.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">项目</text>
+  <rect x="662" y="407" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="434.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">同事关系</text>
+  <rect x="327" y="380" width="224" height="44" rx="10.559999999999999" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <g transform="translate(407.5 392) scale(.84)" fill="none" stroke="#8355b4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="407.78" text-anchor="middle" font-size="17" fill="#623e91" font-weight="650">工作</text>
+  <rect x="662" y="461" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="488.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">成功经历</text>
+  <rect x="662" y="515" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="542.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">错误经历</text>
+  <rect x="662" y="569" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="596.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">处事经验</text>
+  <rect x="327" y="515" width="224" height="44" rx="10.559999999999999" fill="#edf3f4" stroke="#ccdadc" stroke-width="1.35"/>
+  <g transform="translate(390.5 527) scale(.84)" fill="none" stroke="#627b83" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="542.78" text-anchor="middle" font-size="17" fill="#496168" font-weight="650">自身成长</text>
+  <rect x="46" y="282.5" width="170" height="50" rx="12" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <g transform="translate(88 297.5) scale(.84)" fill="none" stroke="#ccf7e8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 10a9 9 0 00-15-5L3 8m0-5v5h5m-5 6a9 9 0 0015 5l3-3m0 5v-5h-5"/>
+  </g>
+  <text x="145" y="313.96" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">动态层</text>
+</svg>

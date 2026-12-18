@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="480" viewBox="-16 -16 1032 480" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">从聊天记录到动态记忆</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="480" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="480" rx="14" fill="url(#grid)"/>
+  <rect x="42" y="32" width="242" height="56" rx="13" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(94.5 50) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="177" y="66.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">原始聊天记录</text>
+  <path d="M284 60 L362 60" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(367 60) rotate(0)" fill="#72979a"/>
+  <rect x="367" y="32" width="242" height="56" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(419.5 50) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 10a9 9 0 00-15-5L3 8m0-5v5h5m-5 6a9 9 0 0015 5l3-3m0 5v-5h-5"/>
+  </g>
+  <text x="502" y="66.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">模型定期回顾</text>
+  <path d="M609 60 L687 60" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(692 60) rotate(0)" fill="#72979a"/>
+  <rect x="692" y="32" width="260" height="56" rx="13" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <text x="822" y="66.12" text-anchor="middle" font-size="18" fill="#865212" font-weight="650">是否包含有效信息？</text>
+  <path d="M822 88 L822 145" stroke="#bf8a3f" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(822 150) rotate(90)" fill="#bf8a3f"/>
+  <text x="843" y="125" text-anchor="middle" font-size="16" fill="#915a0b" font-weight="550">否</text>
+  <rect x="692" y="150" width="260" height="56" rx="13" fill="#edf3f4" stroke="#ccdadc" stroke-width="1.35"/>
+  <g transform="translate(744.5 168) scale(.84)" fill="none" stroke="#627b83" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+  <path d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0"/>
+  </g>
+  <text x="836" y="184.12" text-anchor="middle" font-size="18" fill="#496168" font-weight="650">仅保留原始记录</text>
+  <path d="M742 88 L742 107 Q742 118 731 118 L499 118 Q488 118 488 129 L488 145" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(488 150) rotate(90)" fill="#459f90"/>
+  <text x="601" y="109" text-anchor="middle" font-size="16" fill="#107867" font-weight="550">是</text>
+  <rect x="367" y="150" width="242" height="56" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="488" y="184.12" text-anchor="middle" font-size="18" fill="#234a89" font-weight="650">提取事件及详细记忆</text>
+  <path d="M367 178 L289 178" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(284 178) rotate(180)" fill="#72979a"/>
+  <rect x="42" y="150" width="242" height="56" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(94.5 168) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="177" y="184.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">判断所属分类</text>
+  <path d="M163 206 L163 252" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(163 257) rotate(90)" fill="#72979a"/>
+  <rect x="42" y="257" width="242" height="56" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="163" y="291.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">判断是否关联已有事件</text>
+  <path d="M284 285 L362 285" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(367 285) rotate(0)" fill="#72979a"/>
+  <rect x="367" y="257" width="242" height="56" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(419.5 275) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10" cy="10" r="7"/>
+  <path d="m15.5 15.5 6 6"/>
+  </g>
+  <text x="502" y="291.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">建立记忆索引</text>
+  <path d="M609 285 L687 285" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(692 285) rotate(0)" fill="#72979a"/>
+  <rect x="692" y="257" width="260" height="56" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="822" y="291.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">评估记忆重要程度</text>
+  <path d="M822 313 L822 359" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(822 364) rotate(90)" fill="#459f90"/>
+  <rect x="692" y="364" width="260" height="56" rx="13" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <g transform="translate(762.5 382) scale(.84)" fill="none" stroke="#ccf7e8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+  <path d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0"/>
+  </g>
+  <text x="836" y="398.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">写入动态层</text>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="602" viewBox="-16 -16 1032 602" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">从“我又和她吵架了”到生成回复</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="602" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="602" rx="14" fill="url(#grid)"/>
+  <rect x="34" y="26" width="238" height="54" rx="12.959999999999999" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(93.5 43) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="167" y="59.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">接收到消息</text>
+  <path d="M272 53 L350 53" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(355 53) rotate(0)" fill="#72979a"/>
+  <rect x="355" y="26" width="280" height="54" rx="12.959999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="495" y="59.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">分析当前对话与上下文</text>
+  <path d="M635 53 L703 53" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(708 53) rotate(0)" fill="#72979a"/>
+  <rect x="708" y="26" width="254" height="54" rx="12.959999999999999" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="835" y="59.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">提取记忆检索线索</text>
+  <path d="M835 80 L835 106 Q835 117 824 117 L130 117" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M130 117 L130 151" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(130 156) rotate(90)" fill="#72979a"/>
+  <rect x="26" y="156" width="208" height="58" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(56 175) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="7" r="4"/>
+  <path d="M4 21v-2a8 6 0 0116 0v2"/>
+  </g>
+  <text x="144" y="190.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">人物及关系检索</text>
+  <path d="M130 214 L130 250" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M376 117 L376 151" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(376 156) rotate(90)" fill="#72979a"/>
+  <rect x="272" y="156" width="208" height="58" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(310.5 175) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3 2"/>
+  </g>
+  <text x="390" y="190.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">近期事件检索</text>
+  <path d="M376 214 L376 250" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M624 117 L624 151" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(624 156) rotate(90)" fill="#72979a"/>
+  <rect x="520" y="156" width="208" height="58" rx="13" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <g transform="translate(558.5 175) scale(.84)" fill="none" stroke="#b47620" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10" cy="10" r="7"/>
+  <path d="m15.5 15.5 6 6"/>
+  </g>
+  <text x="638" y="190.78" text-anchor="middle" font-size="17" fill="#865212" font-weight="650">语义相似检索</text>
+  <path d="M624 214 L624 250" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M835 117 L870 117" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M870 117 L870 151" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(870 156) rotate(90)" fill="#72979a"/>
+  <rect x="766" y="156" width="208" height="58" rx="13" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <g transform="translate(813 175) scale(.84)" fill="none" stroke="#8355b4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="2" width="6" height="6" rx="1.5"/>
+  <path d="M12 8v5m-7 4v-4h14v4"/>
+  <rect x="2" y="17" width="6" height="5" rx="1"/>
+  <rect x="16" y="17" width="6" height="5" rx="1"/>
+  </g>
+  <text x="884" y="190.78" text-anchor="middle" font-size="17" fill="#623e91" font-weight="650">事件树检索</text>
+  <path d="M870 214 L870 250" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M130 250 L870 250" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M500 250 L500 277" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(500 282) rotate(90)" fill="#72979a"/>
+  <rect x="380" y="282" width="240" height="54" rx="12.959999999999999" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(431.5 299) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7l10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/>
+  </g>
+  <text x="514" y="315.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">汇总候选记忆</text>
+  <path d="M500 336 L500 379" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(500 384) rotate(90)" fill="#72979a"/>
+  <rect x="380" y="384" width="240" height="54" rx="12.959999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(422.5 401) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10" cy="10" r="7"/>
+  <path d="m15.5 15.5 6 6"/>
+  </g>
+  <text x="514" y="417.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">进一步关联检索</text>
+  <path d="M380 411 L297 411" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(292 411) rotate(180)" fill="#72979a"/>
+  <rect x="34" y="384" width="258" height="54" rx="12.959999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(103.5 401) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/>
+  </g>
+  <text x="177" y="417.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">相关性排序</text>
+  <path d="M163 438 L163 480" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(163 485) rotate(90)" fill="#72979a"/>
+  <rect x="34" y="485" width="258" height="54" rx="12.959999999999999" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <text x="163" y="518.12" text-anchor="middle" font-size="18" fill="#865212" font-weight="650">判断可信程度</text>
+  <path d="M292 512 L375 512" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(380 512) rotate(0)" fill="#72979a"/>
+  <rect x="380" y="485" width="240" height="54" rx="12.959999999999999" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(431.5 502) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m4 12 5 5L20 6"/>
+  </g>
+  <text x="514" y="518.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">选取必要记忆</text>
+  <path d="M620 512 L703 512" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(708 512) rotate(0)" fill="#72979a"/>
+  <rect x="708" y="485" width="258" height="54" rx="12.959999999999999" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <g transform="translate(750.5 502) scale(.84)" fill="none" stroke="#ccf7e8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="851" y="518.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">传入模型生成回复</text>
+</svg>

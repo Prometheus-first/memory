@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="542" viewBox="-16 -16 1032 542" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">定期回顾与整理流程</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="542" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="542" rx="14" fill="url(#grid)"/>
+  <rect x="25" y="26" width="282" height="74" rx="13" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(97.5 53) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3 2"/>
+  </g>
+  <text x="180" y="69.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">到达整理时间</text>
+  <path d="M307 63 L354 63" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(359 63) rotate(0)" fill="#72979a"/>
+  <rect x="359" y="26" width="282" height="74" rx="13" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <text x="500" y="57.120000000000005" text-anchor="middle" font-size="18" fill="#865212" font-weight="650">是否存在新增记录</text>
+  <text x="500" y="81.12" text-anchor="middle" font-size="18" fill="#865212" font-weight="650">或待处理事项？</text>
+  <path d="M641 63 L688 63" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(693 63) rotate(0)" fill="#72979a"/>
+  <rect x="693" y="26" width="282" height="74" rx="13" fill="#edf3f4" stroke="#ccdadc" stroke-width="1.35"/>
+  <text x="834" y="69.12" text-anchor="middle" font-size="18" fill="#496168" font-weight="650">结束</text>
+  <rect x="693" y="154" width="282" height="74" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="834" y="197.12" text-anchor="middle" font-size="18" fill="#234a89" font-weight="650">读取新增记忆</text>
+  <path d="M693 191 L646 191" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(641 191) rotate(180)" fill="#72979a"/>
+  <rect x="359" y="154" width="282" height="74" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="500" y="197.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">提取有效信息</text>
+  <path d="M359 191 L312 191" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(307 191) rotate(180)" fill="#72979a"/>
+  <rect x="25" y="154" width="282" height="74" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(106.5 181) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="9" y="2" width="6" height="6" rx="1.5"/>
+  <path d="M12 8v5m-7 4v-4h14v4"/>
+  <rect x="2" y="17" width="6" height="5" rx="1"/>
+  <rect x="16" y="17" width="6" height="5" rx="1"/>
+  </g>
+  <text x="180" y="197.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">整理事件树</text>
+  <path d="M166 228 L166 277" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(166 282) rotate(90)" fill="#72979a"/>
+  <rect x="25" y="282" width="282" height="74" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <g transform="translate(88.5 309) scale(.84)" fill="none" stroke="#58757e" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="180" y="325.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">更新分类与索引</text>
+  <path d="M307 319 L354 319" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(359 319) rotate(0)" fill="#72979a"/>
+  <rect x="359" y="282" width="282" height="74" rx="13" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="500" y="325.12" text-anchor="middle" font-size="18" fill="#243f49" font-weight="500">检查新旧记忆矛盾</text>
+  <path d="M641 319 L688 319" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(693 319) rotate(0)" fill="#72979a"/>
+  <rect x="693" y="282" width="282" height="74" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="834" y="325.12" text-anchor="middle" font-size="18" fill="#234a89" font-weight="650">更新当前认知</text>
+  <path d="M834 356 L834 405" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(834 410) rotate(90)" fill="#72979a"/>
+  <rect x="693" y="410" width="282" height="74" rx="13" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <text x="834" y="453.12" text-anchor="middle" font-size="18" fill="#623e91" font-weight="650">调整记忆权重</text>
+  <path d="M693 447 L646 447" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(641 447) rotate(180)" fill="#72979a"/>
+  <rect x="359" y="410" width="282" height="74" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="500" y="453.12" text-anchor="middle" font-size="18" fill="#0d5f55" font-weight="650">总结自身成长经历</text>
+  <path d="M359 447 L312 447" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(307 447) rotate(180)" fill="#72979a"/>
+  <rect x="25" y="410" width="282" height="74" rx="13" fill="#107867" stroke="#107867" stroke-width="1.35"/>
+  <g transform="translate(97.5 437) scale(.84)" fill="none" stroke="#ccf7e8" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+  <path d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0"/>
+  </g>
+  <text x="180" y="453.12" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="700">保存整理结果</text>
+  <text x="667" y="50" text-anchor="middle" font-size="16" fill="#915a0b" font-weight="550">否</text>
+  <path d="M575 100 L575 116 Q575 127 586 127 L823 127 Q834 127 834 138 L834 149" stroke="#459f90" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(834 154) rotate(90)" fill="#459f90"/>
+  <text x="596" y="119" text-anchor="middle" font-size="16" fill="#107867" font-weight="550">是</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="324" viewBox="-16 -16 1032 324" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">从历史记录看当前认知</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="324" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="324" rx="14" fill="url(#grid)"/>
+  <path d="M314 146 C392.3 146 380.7 54.5 459 54.5" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M314 146 C392.3 146 380.7 115.5 459 115.5" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M314 146 C392.3 146 380.7 176.5 459 176.5" stroke="#cadbdc" stroke-width="2" fill="none"/>
+  <path d="M314 146 C392.3 146 380.7 237.5 459 237.5" stroke="#cadbdc" stroke-width="2" fill="none"/>
+  <rect x="459" y="31.5" width="445" height="46" rx="11.04" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="681.5" y="60.28" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">当前偏好：不喜欢王者荣耀</text>
+  <rect x="459" y="92.5" width="445" height="46" rx="11.04" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="681.5" y="121.28" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">历史偏好：曾经非常喜欢</text>
+  <rect x="459" y="153.5" width="445" height="46" rx="11.04" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="681.5" y="182.28" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">变化时间：2026年</text>
+  <rect x="459" y="214.5" width="445" height="46" rx="11.04" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="681.5" y="243.28" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">关联记忆：M001、M362</text>
+  <rect x="96" y="120" width="218" height="52" rx="12.48" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(152.5 136) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7l10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/>
+  </g>
+  <text x="219" y="152.46" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">当前认知</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="270" viewBox="-16 -16 1032 270" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">沿相关线索逐步联想</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="270" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="270" rx="14" fill="url(#grid)"/>
+  <rect x="25" y="26" width="282" height="66" rx="13" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(92 49) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-1-2V6a3 3 0 013-3zm1 6h10m-10 4h6"/>
+  </g>
+  <text x="180" y="64.78" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">我又和她吵架了</text>
+  <path d="M307 59 L354 59" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(359 59) rotate(0)" fill="#72979a"/>
+  <rect x="359" y="26" width="282" height="66" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="500" y="64.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">最近和小红发生过争吵</text>
+  <path d="M641 59 L688 59" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(693 59) rotate(0)" fill="#72979a"/>
+  <rect x="693" y="26" width="282" height="66" rx="13" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <text x="834" y="64.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">争吵原因与消费观念有关</text>
+  <path d="M834 92 L834 141" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(834 146) rotate(90)" fill="#72979a"/>
+  <rect x="693" y="146" width="282" height="66" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="834" y="184.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">你最近经济压力比较大</text>
+  <path d="M693 179 L646 179" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(641 179) rotate(180)" fill="#72979a"/>
+  <rect x="359" y="146" width="282" height="66" rx="13" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <text x="500" y="184.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">上个月公司刚刚降薪</text>
+  <path d="M359 179 L312 179" stroke="#72979a" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M0 0l-9 -4.6v9.2z" transform="translate(307 179) rotate(180)" fill="#72979a"/>
+  <rect x="25" y="146" width="282" height="66" rx="13" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <text x="166" y="184.78" text-anchor="middle" font-size="17" fill="#623e91" font-weight="650">你之前提到过房贷压力</text>
+</svg>

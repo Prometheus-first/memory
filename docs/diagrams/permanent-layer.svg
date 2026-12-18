@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="566" viewBox="-16 -16 1032 566" role="img" aria-labelledby="caption" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title id="caption">永固层目录示例</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="9.5" cy="9.5" r="0.85" fill="#dcece7"/>
+    </pattern>
+  </defs>
+  <rect x="-16" y="-16" width="1032" height="566" rx="14" fill="#fcfefe"/>
+  <rect x="-16" y="-16" width="1032" height="566" rx="14" fill="url(#grid)"/>
+  <path d="M551 105 C610.94 105 602.06 51 662 51" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M551 105 C610.94 105 602.06 105 662 105" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M551 105 C610.94 105 602.06 159 662 159" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M551 240 C610.94 240 602.06 213 662 213" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M551 240 C610.94 240 602.06 267 662 267" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M551 348 C610.94 348 602.06 321 662 321" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M551 348 C610.94 348 602.06 375 662 375" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M551 456 C610.94 456 602.06 429 662 429" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <path d="M551 456 C610.94 456 602.06 483 662 483" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <path d="M216 280.5 C275.94 280.5 267.06 105 327 105" stroke="#87cbbd" stroke-width="2" fill="none"/>
+  <path d="M216 280.5 C275.94 280.5 267.06 240 327 240" stroke="#b3c9ee" stroke-width="2" fill="none"/>
+  <path d="M216 280.5 C275.94 280.5 267.06 348 327 348" stroke="#edc891" stroke-width="2" fill="none"/>
+  <path d="M216 280.5 C275.94 280.5 267.06 456 327 456" stroke="#c7b7e8" stroke-width="2" fill="none"/>
+  <rect x="662" y="29" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="56.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">身份</text>
+  <rect x="662" y="83" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="110.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">基本性格</text>
+  <rect x="662" y="137" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="164.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">自我定位</text>
+  <rect x="327" y="83" width="224" height="44" rx="10.559999999999999" fill="#ddf4ee" stroke="#87cbbd" stroke-width="1.35"/>
+  <g transform="translate(390.5 95) scale(.84)" fill="none" stroke="#117f71" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="110.78" text-anchor="middle" font-size="17" fill="#0d5f55" font-weight="650">自我认知</text>
+  <rect x="662" y="191" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="218.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">特定人物的身份</text>
+  <rect x="662" y="245" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="272.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">特定人物的关系</text>
+  <rect x="327" y="218" width="224" height="44" rx="10.559999999999999" fill="#e7effd" stroke="#b3c9ee" stroke-width="1.35"/>
+  <g transform="translate(390.5 230) scale(.84)" fill="none" stroke="#3d6dba" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="245.78" text-anchor="middle" font-size="17" fill="#234a89" font-weight="650">人际关系</text>
+  <rect x="662" y="299" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="326.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">价值判断</text>
+  <rect x="662" y="353" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="380.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">行为准则</text>
+  <rect x="327" y="326" width="224" height="44" rx="10.559999999999999" fill="#fff1dc" stroke="#edc891" stroke-width="1.35"/>
+  <g transform="translate(382 338) scale(.84)" fill="none" stroke="#b47620" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="353.78" text-anchor="middle" font-size="17" fill="#865212" font-weight="650">底层价值观</text>
+  <rect x="662" y="407" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="434.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">隐私规则</text>
+  <rect x="662" y="461" width="292" height="44" rx="10.559999999999999" fill="#ffffff" stroke="#cadbdc" stroke-width="1.35"/>
+  <text x="808" y="488.78" text-anchor="middle" font-size="17" fill="#243f49" font-weight="500">行为边界</text>
+  <rect x="327" y="434" width="224" height="44" rx="10.559999999999999" fill="#f0ebfb" stroke="#c7b7e8" stroke-width="1.35"/>
+  <g transform="translate(365 446) scale(.84)" fill="none" stroke="#8355b4" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 7V5a2 2 0 012-2h5l3 3h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7zm0 3h20"/>
+  </g>
+  <text x="453" y="461.78" text-anchor="middle" font-size="17" fill="#623e91" font-weight="650">不可违背的规则</text>
+  <rect x="46" y="255.5" width="170" height="50" rx="12" fill="#123e43" stroke="#123e43" stroke-width="1.35"/>
+  <g transform="translate(88 270.5) scale(.84)" fill="none" stroke="#a6e7db" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="10" width="16" height="12" rx="3"/>
+  <path d="M7 10V7a5 5 0 0110 0v3m-5 5v2"/>
+  </g>
+  <text x="145" y="286.96" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">永固层</text>
+</svg>
