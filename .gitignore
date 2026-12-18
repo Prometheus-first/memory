@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+
+# 本地记忆、聊天记录和数据库副本
+data/
+*.sqlite*
+*.db
+*.db-*
+*.db3
+*.sql
+*.log
+*.bak
+backups/
+exports/
+
+# 本机模型配置、密钥和环境变量
+.env
+.env.*
+*.env
+model*.json*
+!model.example.json
+*.pem
+*.key
+*.pfx
